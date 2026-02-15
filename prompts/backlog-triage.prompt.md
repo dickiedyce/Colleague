@@ -36,7 +36,11 @@ Analyse a project's backlog and suggest a priority ordering.
    for each item that needs to move, working from highest to lowest
    priority.
 
-7. **Log to the daily note** via `mcp_codejournal_daily_append`:
+7. **Archive completed items** if there are checked tasks cluttering the
+   backlog. Call `mcp_codejournal_backlog_archive` to move them under the
+   `## Archived` heading.
+
+8. **Log to the daily note** via `mcp_codejournal_daily_append`:
    ```
    - Backlog triage: <Project> -- reordered <count> items
    ```
@@ -47,4 +51,4 @@ Analyse a project's backlog and suggest a priority ordering.
   suggests otherwise.
 - Group related items together when their ordering doesn't matter.
 - Flag items that seem stale or unclear for the user to clarify.
-- Suggest removing or archiving items that are no longer relevant.
+- Archive completed items periodically to keep the active backlog readable.

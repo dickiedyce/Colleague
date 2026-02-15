@@ -48,3 +48,7 @@ Generate a comprehensive weekly review across all active projects.
    ```
 
 6. **Present the review** to the user in a readable format.
+
+7. **Offer to archive** completed backlog items for projects with many done
+   tasks. Call `mcp_codejournal_backlog_archive` for each project the user
+   confirms.

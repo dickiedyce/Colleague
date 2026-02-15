@@ -57,6 +57,8 @@ As the investigation progresses, append timestamped entries via
 
 When a hypothesis is confirmed or ruled out, note it explicitly. Toggle
 hypothesis checkboxes via `toggle_task` when using task-format hypotheses.
+`toggle_task` is only for checkboxes within the debug note itself.  To
+complete backlog items, always use `backlog_done` instead.
 
 ## Resolving a debug log
 

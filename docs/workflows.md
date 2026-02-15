@@ -57,7 +57,8 @@ ordering, or when you're unsure what to work on next.
    dependencies.
 3. Presents a prioritised table with rationale for each ranking.
 4. Upon confirmation, reorders the backlog file.
-5. Flags stale or unclear items for review.
+5. Archives completed items to keep the backlog readable.
+6. Flags stale or unclear items for review.
 
 **Example invocation:**
 > "Triage the backlog for Acme."

@@ -83,6 +83,8 @@ Include:
 
 - Use `list_tasks` with the review note to see outstanding items.
 - Toggle findings as addressed via `toggle_task`.
+  (Note: `toggle_task` is for checkboxes within the review note.  For
+  backlog items, always use `backlog_done` instead.)
 - When all follow-up items are resolved, set `status` to `closed`.
 
 ## Formatting rules

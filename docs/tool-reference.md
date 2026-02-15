@@ -392,3 +392,14 @@ Reorder a backlog item to a specific position.
 | project | string | yes | Project name |
 | item | string | yes | Substring to match |
 | position | number | yes | Target position (1 = top) |
+
+### backlog_archive
+
+Move completed backlog items to an "Archived" section at the bottom of the file.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| project | string | yes | Project name |
+
+Moves all checked tasks (lines matching `- [x]`) below a `## Archived` heading.
+Creates the heading if it does not exist. Preserves completion timestamps.
