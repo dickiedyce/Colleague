@@ -138,14 +138,12 @@ Each project has a backlog file at `Projects/<Project>/backlog.md`.
   hypotheses).  Backlog completion must always go through `backlog_done`
   so that items are timestamped correctly.
 
-### Archiving items
+### Reordering items
 
-- Use `mcp_codejournal_backlog_archive` with the `project` parameter to move
-  all completed tasks to the bottom of the backlog file under a `## Archived`
-  heading.
-- Archive periodically to keep the active backlog readable.  Good times to
-  archive: end of a sprint, weekly review, or when the backlog feels
-  cluttered with done items.
+- Use `mcp_codejournal_backlog_reorder` to reorder multiple backlog items
+  in one call.  Pass an ordered list of item substrings.
+- For moving a single item, use `mcp_codejournal_backlog_prioritise` to
+  place it at a specific position.  Position 1 is the top of the backlog.
 
 ### Prioritising items
 
@@ -153,7 +151,8 @@ Each project has a backlog file at `Projects/<Project>/backlog.md`.
   the top of the backlog.
 - When the user asks to triage or prioritise, analyse items for
   dependencies, effort, urgency, and impact, then suggest an ordering.
-  Upon confirmation, use `backlog_prioritise` to implement the reordering.
+  Upon confirmation, use `backlog_reorder` to apply the new ordering in
+  one call, or `backlog_prioritise` for individual moves.
 
 ---
 

@@ -18,7 +18,7 @@ an Obsidian vault.
 Colleague builds on two companion projects:
 
 - **[Obsidian-TS-MCP](https://github.com/dickiedyce/obsidian-ts-mcp)** --
-  MCP server exposing 36 tools for reading, writing, and managing notes in
+  MCP server exposing 37 tools for reading, writing, and managing notes in
   Obsidian via the CLI.
 - **[Obsidian-Skills](https://github.com/dickiedyce/obsidian-skills)** --
   Vault templates and Obsidian Base query files.
@@ -111,7 +111,7 @@ You (VS Code) --> Copilot Chat --> MCP Tools --> Obsidian CLI --> Vault
 |------------|-----|---------|
 | Context loading | Load project overview, recent sessions, and backlog in one call | `project_context` |
 | Session logging | Timestamped daily note entries and structured session notes | `daily_append`, `create_note` |
-| Backlog management | Add, complete, read, and prioritise backlog items | `backlog_add`, `backlog_done`, `backlog_read`, `backlog_prioritise` |
+| Backlog management | Add, complete, read, prioritise, and reorder backlog items | `backlog_add`, `backlog_done`, `backlog_read`, `backlog_prioritise`, `backlog_reorder` |
 | Task execution | AI reads backlog, suggests tasks, implements them | `project_context`, `backlog_done` |
 | Project summaries | Aggregate session notes over a date range | `project_summary` |
 | Cross-project dashboard | Status, activity, and backlog counts for all projects | `project_dashboard` |

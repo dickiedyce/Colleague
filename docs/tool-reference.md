@@ -1,6 +1,6 @@
 # Tool Reference
 
-All 36 MCP tools exposed by the Obsidian-TS-MCP server (v0.3.0).  Tools are
+All 37 MCP tools exposed by the Obsidian-TS-MCP server.  Tools are
 invoked by the AI via the MCP protocol; in VS Code Copilot they appear with
 the prefix `mcp_codejournal_` (based on the server name in `mcp.json`).
 
@@ -17,6 +17,7 @@ Create a new note in the vault.
 | name | string | yes | Note name (without .md extension) |
 | content | string | no | Initial markdown content |
 | template | string | no | Template name to use |
+| path | string | no | Exact path from vault root for subdirectory placement |
 | overwrite | boolean | no | Overwrite if exists |
 
 ### read_note
@@ -126,7 +127,7 @@ Get the heading structure of a note.
 
 ---
 
-## Properties / Metadata (3 tools)
+## Properties / Metadata (4 tools)
 
 ### set_property
 
@@ -293,7 +294,7 @@ Query an Obsidian Base for structured results.
 
 ---
 
-## Project Management (6 tools)
+## Project Management (7 tools)
 
 ### backlog_add
 
@@ -393,13 +394,11 @@ Reorder a backlog item to a specific position.
 | item | string | yes | Substring to match |
 | position | number | yes | Target position (1 = top) |
 
-### backlog_archive
+### backlog_reorder
 
-Move completed backlog items to an "Archived" section at the bottom of the file.
+Reorder multiple backlog items in one call.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | project | string | yes | Project name |
-
-Moves all checked tasks (lines matching `- [x]`) below a `## Archived` heading.
-Creates the heading if it does not exist. Preserves completion timestamps.
+| items | string[] | yes | Ordered list of item substrings |

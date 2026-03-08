@@ -53,7 +53,8 @@ Create or edit `~/Library/Application Support/Code/User/mcp.json` (macOS):
       "command": "node",
       "args": ["/absolute/path/to/obsidian-ts-mcp/dist/server.js"],
       "env": {
-        "OBSIDIAN_VAULT": "Code Journal"
+        "OBSIDIAN_VAULT": "Code Journal",
+        "OBSIDIAN_VAULT_PATH": "/absolute/path/to/vault"
       }
     }
   }
@@ -61,6 +62,7 @@ Create or edit `~/Library/Application Support/Code/User/mcp.json` (macOS):
 ```
 
 Replace `/absolute/path/to/obsidian-ts-mcp` with the actual path.
+`OBSIDIAN_VAULT_PATH` is optional; if unset, the path is resolved via the CLI.
 
 ### Workspace-level configuration
 

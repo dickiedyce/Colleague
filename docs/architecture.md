@@ -26,7 +26,7 @@ direct the AI's behaviour, and MCP tools to read and write vault content.
          v
 +-------------------+     +---------------------------+
 |  Obsidian-TS-MCP  |---->|  Obsidian CLI (v1.12+)    |
-|  (36 tools)       |     |  - read, write, search    |
+|  (37 tools)       |     |  - read, write, search    |
 +--------+----------+     |  - properties, tasks      |
          |                |  - daily notes, templates  |
          v                +---------------------------+
@@ -62,21 +62,21 @@ orchestrate multi-step workflows like project setup and weekly reviews.
 
 ### MCP Server (Obsidian-TS-MCP)
 
-The MCP server wraps the Obsidian CLI binary and exposes 36 tools
+The MCP server wraps the Obsidian CLI binary and exposes 37 tools
 organised into these groups:
 
 | Group | Tools | Purpose |
 |-------|-------|---------|
 | Core | 7 | Note CRUD, search, daily notes |
 | Discovery | 5 | Vault info, file listing, tags, backlinks, outlines |
-| Properties | 3 | Frontmatter metadata read/write/delete |
+| Properties | 4 | Frontmatter metadata read/write/list/delete |
 | Tasks | 2 | Task listing and toggling |
 | Daily Notes | 2 | Daily note read and prepend |
 | Templates | 2 | Template listing and reading |
 | Links | 1 | Outgoing link discovery |
 | Tags | 1 | Detailed tag info |
 | File/Bases | 2 | File moving, base queries |
-| Project Mgmt | 6 | Project CRUD, backlog add/read/done |
+| Project Mgmt | 7 | Project CRUD, backlog add/read/done/reorder |
 | Context/Summary | 4 | Context loading, summaries, dashboard, prioritisation |
 
 ### Obsidian Vault

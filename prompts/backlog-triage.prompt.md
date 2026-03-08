@@ -32,15 +32,11 @@ Analyse a project's backlog and suggest a priority ordering.
 
 5. **Ask for confirmation.** The user may adjust the ordering or accept it.
 
-6. **Apply the ordering** by calling `mcp_codejournal_backlog_prioritise`
-   for each item that needs to move, working from highest to lowest
-   priority.
+6. **Apply the ordering** by calling `mcp_codejournal_backlog_reorder`
+   with the full ordered list of items, or use
+   `mcp_codejournal_backlog_prioritise` for individual moves.
 
-7. **Archive completed items** if there are checked tasks cluttering the
-   backlog. Call `mcp_codejournal_backlog_archive` to move them under the
-   `## Archived` heading.
-
-8. **Log to the daily note** via `mcp_codejournal_daily_append`:
+7. **Log to the daily note** via `mcp_codejournal_daily_append`:
    ```
    - Backlog triage: <Project> -- reordered <count> items
    ```
