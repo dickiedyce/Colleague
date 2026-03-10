@@ -1,12 +1,12 @@
 # Tool Reference
 
-All 37 MCP tools exposed by the Obsidian-TS-MCP server.  Tools are
+All 38 MCP tools exposed by the Obsidian-TS-MCP server.  Tools are
 invoked by the AI via the MCP protocol; in VS Code Copilot they appear with
 the prefix `mcp_codejournal_` (based on the server name in `mcp.json`).
 
 ---
 
-## Core: Note Management (7 tools)
+## Core: Note Management (8 tools)
 
 ### create_note
 
@@ -61,6 +61,19 @@ Search the vault for text using Obsidian search syntax.
 | path | string | no | Limit to folder path |
 | limit | number | no | Max results |
 | format | string | no | `text` or `json` (default: json) |
+
+### str_replace_in_note
+
+Replace an exact string in a note with a new string.  The old string must
+appear exactly once in the note.  Use this for precise, targeted edits to
+note content.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| file | string | no | Note name to edit |
+| path | string | no | Exact path from vault root |
+| old_str | string | yes | The exact string to find (must appear once) |
+| new_str | string | yes | The replacement string |
 
 ### daily_note
 

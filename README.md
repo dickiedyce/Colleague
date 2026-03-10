@@ -18,7 +18,7 @@ an Obsidian vault.
 Colleague builds on two companion projects:
 
 - **[Obsidian-TS-MCP](https://github.com/dickiedyce/obsidian-ts-mcp)** --
-  MCP server exposing 37 tools for reading, writing, and managing notes in
+  MCP server exposing 38 tools for reading, writing, and managing notes in
   Obsidian via the CLI.
 - **[Obsidian-Skills](https://github.com/dickiedyce/obsidian-skills)** --
   Vault templates and Obsidian Base query files.
