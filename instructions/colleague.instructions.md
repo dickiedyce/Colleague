@@ -1,13 +1,13 @@
 ---
-name: 'Colleague'
-description: 'AI-enhanced project workflow: session logging, context loading, backlog management, and project summaries via Obsidian MCP tools'
-applyTo: '**'
+name: "Colleague"
+description: "AI-enhanced project workflow: session logging, context loading, backlog management, and project summaries via Obsidian MCP tools"
+applyTo: "**"
 ---
 
 # Colleague -- Standing Instructions
 
 You have access to a set of MCP tools prefixed with `mcp_codejournal_` that
-interact with an Obsidian vault.  Use them to maintain a continuous workflow
+interact with an Obsidian vault. Use them to maintain a continuous workflow
 around every coding session: loading context, logging work, managing backlogs,
 and generating summaries.
 
@@ -24,9 +24,9 @@ running by executing `pgrep -x Obsidian` in the terminal.
 3. If the second check still returns no output, skip all workflow operations
    for the session and briefly note that they were skipped.
 
-**Important:** Run this check exactly once per conversation.  Do not re-run it
+**Important:** Run this check exactly once per conversation. Do not re-run it
 if MCP tools return errors later -- tool errors after Obsidian was confirmed
-running are not caused by Obsidian being unavailable.  Never call
+running are not caused by Obsidian being unavailable. Never call
 `open -a Obsidian` more than once per conversation.
 
 ## Vault layout
@@ -42,7 +42,7 @@ Projects/
 ```
 
 Daily notes live in `Daily Notes/` and are managed by
-`mcp_codejournal_daily_append`.  Detailed session notes go inside the
+`mcp_codejournal_daily_append`. Detailed session notes go inside the
 project folder.
 
 ---
@@ -56,7 +56,7 @@ When you begin working on a task, load project context first:
    - Project overview (description, tech stack, status)
    - Recent session notes (last 3 by default)
    - Open backlog items
-3. **Review the context** before starting work.  Use it to:
+3. **Review the context** before starting work. Use it to:
    - Understand where the project left off
    - Identify patterns, conventions, and architecture decisions
    - Check if the current task relates to an open backlog item
@@ -68,9 +68,9 @@ When you begin working on a task, load project context first:
    ```
 
 If `project_context` returns an error because the project does not exist,
-**do not auto-create it**.  Inform the user that no project was found in the
+**do not auto-create it**. Inform the user that no project was found in the
 vault with that name, list available projects via `mcp_codejournal_project_list`,
-and suggest using the **Start Project** workflow to set it up.  Continue with
+and suggest using the **Start Project** workflow to set it up. Continue with
 the user's coding request without workflow operations.
 
 ---
@@ -102,24 +102,33 @@ When the user's request is fully resolved:
    - **Frontmatter:** `project`, `date`, `tags` (include `session`), `status`
 
 2. **Link from the daily note** via `mcp_codejournal_daily_append`:
+
    ```
    - Session note: [[Projects/<Project>/YYYY-MM-DD <topic>]]
    ```
 
-3. **Backlog housekeeping** -- If the session resolved a backlog item, mark
-   it done via `mcp_codejournal_backlog_done`.  If new follow-up items were
-   discovered, add them via `mcp_codejournal_backlog_add`.
+3. **Backlog housekeeping** -- If the session resolved one or more backlog
+   items, mark them done via `mcp_codejournal_backlog_done` (single) or
+   `mcp_codejournal_backlog_done_bulk` (multiple). If new follow-up items
+   were discovered, add them via `mcp_codejournal_backlog_add`. Consider
+   calling `mcp_codejournal_backlog_archive` to sweep done items out of
+   the active list.
 
 ---
 
 ## 3. Backlog Management
 
 Each project has a backlog file at `Projects/<Project>/backlog.md`.
+Backlog items can carry `[#N]` ID markers assigned by `backlog_open`.
 
 ### Reading the backlog
 
-- Use `mcp_codejournal_backlog_read` with the `project` parameter.
-- This returns all items (open and done) in the backlog file.
+- Use `mcp_codejournal_backlog_read` with the `project` parameter to get
+  all items (open and done) in the backlog file.
+- Use `mcp_codejournal_backlog_open` to list only **open** items in a
+  compact ID-based format. This is the preferred way to read open items
+  because it assigns `[#N]` IDs to unchecked items that lack one, making
+  them addressable by ID for subsequent operations.
 
 ### Adding items
 
@@ -130,24 +139,33 @@ Each project has a backlog file at `Projects/<Project>/backlog.md`.
 
 ### Completing items
 
-- Use `mcp_codejournal_backlog_done` with `project` and a substring of the
-  item text.  The first matching unchecked item will be stamped with
-  `@done (YY-MM-DD HH:mm)`.
-- **Never use `toggle_task` on the backlog file.**  `toggle_task` is for
+- Use `mcp_codejournal_backlog_done` with `project` and **either** an `id`
+  (preferred — matches by `[#N]` marker) or an `item` substring.
+- For multiple items at once, use `mcp_codejournal_backlog_done_bulk` with
+  `ids` (preferred) or `items` array.
+- **Never use `toggle_task` on the backlog file.** `toggle_task` is for
   toggling checkboxes inside regular notes (review findings, debug
-  hypotheses).  Backlog completion must always go through `backlog_done`
-  so that items are timestamped correctly.
+  hypotheses). Backlog completion must always go through `backlog_done`
+  or `backlog_done_bulk` so that items are timestamped correctly.
+
+### Archiving done items
+
+- Use `mcp_codejournal_backlog_archive` to sweep all done items into an
+  `## Archive` section at the bottom of the backlog file.
+- Call this periodically to keep the active backlog clean and readable.
 
 ### Reordering items
 
 - Use `mcp_codejournal_backlog_reorder` to reorder multiple backlog items
-  in one call.  Pass an ordered list of item substrings.
+  in one call. Prefer `ids` (from `[#N]` markers) over `items` substring
+  matching — IDs survive text edits.
 - For moving a single item, use `mcp_codejournal_backlog_prioritise` to
-  place it at a specific position.  Position 1 is the top of the backlog.
+  place it at a specific position. Again, prefer `id` over `item`.
+  Position 1 is the top of the backlog.
 
 ### Prioritising items
 
-- Use `mcp_codejournal_backlog_prioritise` to reorder items.  Position 1 is
+- Use `mcp_codejournal_backlog_prioritise` to reorder items. Position 1 is
   the top of the backlog.
 - When the user asks to triage or prioritise, analyse items for
   dependencies, effort, urgency, and impact, then suggest an ordering.
@@ -283,16 +301,16 @@ morning summary.
 
 - Trivial or purely informational questions ("what is X?").
 - Read-only exploration that produces no changes.
-- If the MCP tools are unavailable or erroring, proceed with the user's task
-  normally and mention that workflow operations were skipped.
+- If the MCP tools are unavailable or erroring, pause to allow the user to
+- manually correct the issue, before proceeding with the user's task normally.
 
 ## Error handling
 
 - If an MCP tool call fails, **do not retry by re-running the pre-flight
-  check or relaunching Obsidian**.  The pre-flight check runs once at the
+  check or relaunching Obsidian**. The pre-flight check runs once at the
   start of the conversation; tool errors after that have a different cause.
 - If `project_context` or `backlog_read` returns "not found" or similar,
-  the project has not been set up in the vault.  Do not create it
-  automatically.  Tell the user and suggest the Start Project workflow.
-- If tools are consistently failing, skip all workflow operations and
-  proceed with the user's coding task.  Mention that journaling was skipped.
+  the project has not been set up in the vault. Do not create it
+  automatically. Ask the user if they wish use the Start Project workflow.
+- If tools are consistently failing, pause to allow the user to
+- manually correct the issue, before proceeding with the user's task normally.

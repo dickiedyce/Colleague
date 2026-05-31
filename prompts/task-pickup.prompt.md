@@ -1,6 +1,6 @@
 ---
-name: 'Task Pickup'
-description: 'Select and begin working on the next backlog item with full context'
+name: "Task Pickup"
+description: "Select and begin working on the next backlog item with full context"
 ---
 
 # Task Pickup
@@ -14,6 +14,7 @@ Pick the next task from the backlog, load context, and begin implementation.
 
 2. **Identify the top candidates.** Select the 3 highest-priority unchecked
    backlog items and present them:
+
    ```
    1. [high] Fix login validation -- Quick, blocks release
    2. [medium] Add error logging -- Medium effort, improves observability
@@ -29,6 +30,7 @@ Pick the next task from the backlog, load context, and begin implementation.
    highest-priority item.
 
 4. **Log the session start** via `mcp_codejournal_daily_append`:
+
    ```
    ## <Project> -- <task description>
    - Started: <HH:MM>
@@ -42,8 +44,11 @@ Pick the next task from the backlog, load context, and begin implementation.
    - Ask clarifying questions if needed
 
 6. **On completion:**
-   - Mark the backlog item done via `mcp_codejournal_backlog_done`
-   - Add any follow-up items via `mcp_codejournal_backlog_add`
+   - Mark the backlog item done via `mcp_codejournal_backlog_done` (single
+     item) or `mcp_codejournal_backlog_done_bulk` (multiple items)
+   - Add follow-up items via `mcp_codejournal_backlog_add`
+   - Call `mcp_codejournal_backlog_archive` to sweep done items out of the
+     active list
    - Create a session note with full work log
    - Link from the daily note
 

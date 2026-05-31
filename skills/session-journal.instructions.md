@@ -1,7 +1,7 @@
 ---
-name: 'Session Journal'
-description: 'Record coding session activity as structured notes in Obsidian'
-applyTo: '**'
+name: "Session Journal"
+description: "Record coding session activity as structured notes in Obsidian"
+applyTo: "**"
 ---
 
 # Session Journal
@@ -27,7 +27,7 @@ Use them to keep a continuous record of work done in every coding session.
 ## Session start procedure
 
 1. Call `project_context` with the project name to load overview, recent
-   sessions, and open backlog items.  Use this to orient the work.
+   sessions, and open backlog items. Use this to orient the work.
 2. Call `daily_append` with a short entry:
    ```
    ## <Project> -- <brief topic>
@@ -61,13 +61,16 @@ Use them to keep a continuous record of work done in every coding session.
    - `status` (text) -- `complete`
 
 4. Append a link to the session note in the daily note via `daily_append`:
+
    ```
    - Session note: [[Projects/<Project>/YYYY-MM-DD <brief topic>]]
    ```
 
 5. **Backlog housekeeping:**
-   - Mark resolved backlog items done via `backlog_done`
+   - Mark one resolved backlog item done via `backlog_done` (by `id` or `item`)
+   - Mark multiple resolved items done via `backlog_done_bulk` (by `ids` or `items`)
    - Add new follow-up items via `backlog_add` with appropriate priority
+   - Optionally call `backlog_archive` to sweep done items out of the active list
 
 ## Cross-references
 

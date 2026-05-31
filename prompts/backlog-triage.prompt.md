@@ -1,6 +1,6 @@
 ---
-name: 'Backlog Triage'
-description: 'Analyse and prioritise a project backlog with AI assistance'
+name: "Backlog Triage"
+description: "Analyse and prioritise a project backlog with AI assistance"
 ---
 
 # Backlog Triage
@@ -23,6 +23,7 @@ Analyse a project's backlog and suggest a priority ordering.
    - **Dependencies** -- Does this require other items to be done first?
 
 4. **Present the analysis** as a table:
+
    ```
    | # | Item | Priority | Effort | Rationale |
    |---|------|----------|--------|-----------|
@@ -33,7 +34,8 @@ Analyse a project's backlog and suggest a priority ordering.
 5. **Ask for confirmation.** The user may adjust the ordering or accept it.
 
 6. **Apply the ordering** by calling `mcp_codejournal_backlog_reorder`
-   with the full ordered list of items, or use
+   with the `ids` array (preferred — uses `[#N]` markers that survive
+   text edits) or `items` array of substrings. Use
    `mcp_codejournal_backlog_prioritise` for individual moves.
 
 7. **Log to the daily note** via `mcp_codejournal_daily_append`:
@@ -47,4 +49,7 @@ Analyse a project's backlog and suggest a priority ordering.
   suggests otherwise.
 - Group related items together when their ordering doesn't matter.
 - Flag items that seem stale or unclear for the user to clarify.
-- Archive completed items periodically to keep the active backlog readable.
+- Archive completed items via `mcp_codejournal_backlog_archive`
+  periodically to keep the active backlog readable.
+- Use `mcp_codejournal_backlog_open` to get a clean ID-based view of
+  open items before ordering.

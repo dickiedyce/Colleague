@@ -1,24 +1,24 @@
 # Colleague
 
 An AI-enhanced project workflow system that uses Obsidian as a structured
-knowledge base.  Colleague gives your AI coding assistant persistent memory
+knowledge base. Colleague gives your AI coding assistant persistent memory
 across sessions: it loads context before working, logs what it does, manages
 backlogs, and generates summaries -- all stored as plain markdown files in
 an Obsidian vault.
 
 ## What's in the box
 
-| Component | Description |
-|-----------|-------------|
-| [instructions/](instructions/) | Standing instruction file that activates the full workflow automatically |
-| [prompts/](prompts/) | On-demand workflow prompts (start project, weekly review, backlog triage, etc.) |
-| [skills/](skills/) | Modular skill files for specific documentation types (ADR, debug log, TIL, etc.) |
-| [docs/](docs/) | Architecture, setup guide, workflow descriptions, and tool reference |
+| Component                      | Description                                                                      |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| [instructions/](instructions/) | Standing instruction file that activates the full workflow automatically         |
+| [prompts/](prompts/)           | On-demand workflow prompts (start project, weekly review, backlog triage, etc.)  |
+| [skills/](skills/)             | Modular skill files for specific documentation types (ADR, debug log, TIL, etc.) |
+| [docs/](docs/)                 | Architecture, setup guide, workflow descriptions, and tool reference             |
 
 Colleague builds on two companion projects:
 
 - **[Obsidian-TS-MCP](https://github.com/dickiedyce/obsidian-ts-mcp)** --
-  MCP server exposing 38 tools for reading, writing, and managing notes in
+  MCP server exposing 41 tools for reading, writing, and managing notes in
   Obsidian via the CLI.
 - **[Obsidian-Skills](https://github.com/dickiedyce/obsidian-skills)** --
   Vault templates and Obsidian Base query files.
@@ -82,7 +82,7 @@ Templates and Base query views.
 
 ## How It Works
 
-```
+```text
 You (VS Code) --> Copilot Chat --> MCP Tools --> Obsidian CLI --> Vault
                       |
                       +--> Standing Instruction (colleague.instructions.md)
@@ -90,7 +90,7 @@ You (VS Code) --> Copilot Chat --> MCP Tools --> Obsidian CLI --> Vault
                       +--> Skill Files (*.instructions.md)
 ```
 
-1. The **standing instruction** runs on every conversation.  It tells the
+1. The **standing instruction** runs on every conversation. It tells the
    AI to load project context at session start, log milestones, manage
    backlogs, and create session notes at session end.
 
@@ -99,7 +99,7 @@ You (VS Code) --> Copilot Chat --> MCP Tools --> Obsidian CLI --> Vault
    a task.
 
 3. **Skill files** are modular instructions for specific documentation
-   types (ADRs, debug logs, code reviews, TILs, standups).  They activate
+   types (ADRs, debug logs, code reviews, TILs, standups). They activate
    based on context triggers defined within each file.
 
 4. All instructions call **MCP tools** (prefixed `mcp_codejournal_`) that
@@ -107,23 +107,23 @@ You (VS Code) --> Copilot Chat --> MCP Tools --> Obsidian CLI --> Vault
 
 ## Capabilities
 
-| Capability | How | Tool(s) |
-|------------|-----|---------|
-| Context loading | Load project overview, recent sessions, and backlog in one call | `project_context` |
-| Session logging | Timestamped daily note entries and structured session notes | `daily_append`, `create_note` |
-| Backlog management | Add, complete, read, prioritise, and reorder backlog items | `backlog_add`, `backlog_done`, `backlog_read`, `backlog_prioritise`, `backlog_reorder` |
-| Task execution | AI reads backlog, suggests tasks, implements them | `project_context`, `backlog_done` |
-| Project summaries | Aggregate session notes over a date range | `project_summary` |
-| Cross-project dashboard | Status, activity, and backlog counts for all projects | `project_dashboard` |
-| ADRs | Structured architecture decision records | `create_note`, `set_property` |
-| Debug logs | Investigation capture with hypotheses and resolution | `create_note`, `append_to_note` |
-| Code reviews | Categorised findings with tracked follow-ups | `create_note`, `list_tasks` |
-| TILs | Lightweight knowledge capture | `create_note`, `set_property` |
-| Standup summaries | Automated done/doing/blocked from vault data | `project_dashboard`, `daily_read` |
+| Capability              | How                                                                                | Tool(s)                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Context loading         | Load project overview, recent sessions, and backlog in one call                    | `project_context`                                                                                                                              |
+| Session logging         | Timestamped daily note entries and structured session notes                        | `daily_append`, `create_note`                                                                                                                  |
+| Backlog management      | Add, complete, bulk-complete, archive, read, prioritise, and reorder backlog items | `backlog_add`, `backlog_done`, `backlog_done_bulk`, `backlog_archive`, `backlog_read`, `backlog_open`, `backlog_prioritise`, `backlog_reorder` |
+| Task execution          | AI reads backlog, suggests tasks, implements them                                  | `project_context`, `backlog_done`                                                                                                              |
+| Project summaries       | Aggregate session notes over a date range                                          | `project_summary`                                                                                                                              |
+| Cross-project dashboard | Status, activity, and backlog counts for all projects                              | `project_dashboard`                                                                                                                            |
+| ADRs                    | Structured architecture decision records                                           | `create_note`, `set_property`                                                                                                                  |
+| Debug logs              | Investigation capture with hypotheses and resolution                               | `create_note`, `append_to_note`                                                                                                                |
+| Code reviews            | Categorised findings with tracked follow-ups                                       | `create_note`, `list_tasks`                                                                                                                    |
+| TILs                    | Lightweight knowledge capture                                                      | `create_note`, `set_property`                                                                                                                  |
+| Standup summaries       | Automated done/doing/blocked from vault data                                       | `project_dashboard`, `daily_read`                                                                                                              |
 
 ## Vault Layout
 
-```
+```text
 Daily Notes/
   YYYY-MM-DD.md                     <-- cross-project timeline
 Projects/
@@ -142,7 +142,7 @@ YYYY-MM Monthly Report.md           <-- monthly reports
 
 ## Project Structure
 
-```
+```text
 Colleague/
   README.md
   instructions/
