@@ -24,7 +24,7 @@ Analyse a project's backlog and suggest a priority ordering.
 
 4. **Present the analysis** as a table:
 
-   ```
+   ```text
    | # | Item | Priority | Effort | Rationale |
    |---|------|----------|--------|-----------|
    | 1 | ...  | high     | quick  | Blocks X  |
@@ -38,7 +38,8 @@ Analyse a project's backlog and suggest a priority ordering.
    Use `devjournal_backlog_prioritise` for individual moves.
 
 7. **Log to the daily note** via `devjournal_daily_append`:
-   ```
+
+   ```text
    - Backlog triage: <Project> -- reordered <count> items
    ```
 

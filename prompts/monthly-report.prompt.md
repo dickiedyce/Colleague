@@ -57,7 +57,7 @@ Generate a comprehensive monthly report with metrics across all projects.
 
 6. **Log to the daily note** via `devjournal_daily_append`:
 
-   ```
+   ```text
    - Monthly report: [[YYYY-MM Monthly Report]]
    ```
 

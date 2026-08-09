@@ -47,7 +47,7 @@ Use them to generate standup summaries from recent coding activity.
 6. **Write the standup.** Prepend to today's daily note via
    `devjournal_daily_prepend`:
 
-   ```
+   ```text
    ## Standup -- YYYY-MM-DD
 
    ### Done

@@ -32,7 +32,8 @@ Use them to capture structured records of debugging investigations.
    - **Prevention** -- How to prevent recurrence.
 
 3. **Log to the daily note** via `devjournal_daily_append`:
-   ```
+
+   ```text
    - Debug started: [[YYYY-MM-DD Debug -- <issue>]] (severity: <level>)
    ```
 
@@ -41,7 +42,7 @@ Use them to capture structured records of debugging investigations.
 As the investigation progresses, append timestamped entries via
 `devjournal_daily_append`:
 
-```
+```text
 <HH:MM> -- <action taken>: <observation, result, or finding>
 ```
 
@@ -56,9 +57,11 @@ When the root cause is found and a fix is applied:
 
 1. **Fill in Root Cause and Resolution sections** via `devjournal_append_to_note`.
 2. **Log resolution to the daily note** via `devjournal_daily_append`:
-   ```
+
+   ```text
    - Debug resolved: [[YYYY-MM-DD Debug -- <issue>]] -- <one-line fix summary>
    ```
+
 3. **Consider adding a backlog item** via `devjournal_backlog_add` if
    follow-up work is needed (e.g., adding tests, improving error handling).
 

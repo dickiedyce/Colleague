@@ -45,7 +45,7 @@ Generate a comprehensive weekly review across all active projects.
 
 5. **Log to the daily note** via `devjournal_daily_append`:
 
-   ```
+   ```text
    - Weekly review: [[YYYY-MM-DD Weekly Review]]
    ```
 

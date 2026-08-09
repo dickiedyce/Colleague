@@ -22,6 +22,7 @@ which devjournal
 
 - If the binary exists, proceed normally.
 - If not found, inform the user that DevJournal is not installed and suggest:
+
   ```bash
   cd ~/Documents/GitHub/DevJournal && zig build install-local
   ```
@@ -33,7 +34,7 @@ for visual browsing via `devjournal relocate`.
 
 ## Journal layout
 
-```
+```text
 journal/
   overview.md          <-- project metadata (description, repo, status, tech)
   backlog.md           <-- per-project backlog (task list with IDs)
@@ -76,7 +77,7 @@ When you begin working on a task, load project context first:
    - See the full **GitHub Issues Sync** rules in section 3.5.
 4. **Log the session start** via `devjournal_daily_append`:
 
-   ```
+   ```text
    ## <Project> -- <brief topic>
    - Started: <HH:MM>
    - Goal: <one-line description>
@@ -99,7 +100,7 @@ After completing a meaningful chunk of work (feature implemented, bug fixed,
 refactor finished, tests passing), append a short summary to the daily note
 via `devjournal_daily_append`:
 
-```
+```text
 <HH:MM> -- <what was completed>
 ```
 
@@ -112,7 +113,7 @@ When the user's request is fully resolved:
 
 2. **Link from the daily note** via `devjournal_daily_append`:
 
-   ```
+   ```text
    Session note: [[YYYY-MM-DD <topic>]]
    ```
 
@@ -321,9 +322,13 @@ morning summary.
 
 ## 8. Development workflow
 
-- TDD: Write tests first. Run them to see them fail (red). Then implement
-  the minimum code to make them pass (green). Refactor if needed. Never write
-  implementation code before a failing test exists for it.
+- **TDD is the default development approach.** Always follow the
+  red-green-refactor cycle:
+  1. Write a failing test that describes the desired behaviour (red)
+  2. Implement the minimum code to make it pass (green)
+  3. Refactor if needed, keeping tests green
+  - Never write implementation code before a failing test exists for it.
+  - This applies to all code: features, bug fixes, and UI work.
 - Document: Use the DevJournal MCP tools for documenting progress, ADRs,
   backlog items, etc. After every backlog update, update the documentation
   using these instructions: `.github/prompts/update-docs.prompt.md` but only

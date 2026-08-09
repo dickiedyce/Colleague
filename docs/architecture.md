@@ -7,7 +7,7 @@ assistant, and a DevJournal-managed journal directory. It uses structured
 instruction files to direct the AI's behaviour, and MCP tools to read and
 write journal content.
 
-```
+```text
 +-------------------+
 |  Developer (you)  |
 +--------+----------+
@@ -94,7 +94,7 @@ visual browsing while DevJournal continues to read and write to it.
 
 ### Session start
 
-```
+```text
 User starts work
   --> Standing instruction activates
   --> devjournal_project_context()
@@ -104,7 +104,7 @@ User starts work
 
 ### During work
 
-```
+```text
 Milestone reached
   --> devjournal_daily_append(milestone summary)
 
@@ -118,7 +118,7 @@ Decision made
 
 ### Session end
 
-```
+```text
 Work complete
   --> devjournal_session_create(topic)
   --> devjournal_backlog_done(completed items)
@@ -128,7 +128,7 @@ Work complete
 
 ### Periodic workflows
 
-```
+```text
 Weekly review
   --> devjournal_dashboard()
   --> devjournal_project_summary(project, days=7)  [for each active project]

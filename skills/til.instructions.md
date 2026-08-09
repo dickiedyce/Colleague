@@ -39,7 +39,7 @@ during coding sessions as lightweight TIL notes.
 
 4. **Log to the daily note** via `devjournal_daily_append`:
 
-   ```
+   ```text
    - TIL: [[TIL -- <title>]]
    ```
 

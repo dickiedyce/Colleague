@@ -35,7 +35,8 @@ Use them to capture structured code review notes with categorised findings.
    - **Follow-up Items** -- Outstanding tasks as checkboxes.
 
 3. **Log to the daily note** via `devjournal_daily_append`:
-   ```
+
+   ```text
    - Review started: [[YYYY-MM-DD Review -- <PR>]]
    ```
 
@@ -44,7 +45,7 @@ Use them to capture structured code review notes with categorised findings.
 Append categorised findings via `devjournal_append_to_note`. Each finding
 should be a task checkbox under the appropriate category heading:
 
-```
+```text
 ### Bugs
 
 - [ ] **file.ts:42** -- Null check missing on `user.name` access. Could throw
@@ -62,9 +63,11 @@ Include:
 
 1. **Write the Overall Assessment** section via `devjournal_append_to_note`.
 2. **Log completion** via `devjournal_daily_append`:
-   ```
+
+   ```text
    - Review complete: [[YYYY-MM-DD Review -- <PR>]] -- <approve/changes requested>
    ```
+
 3. **Add follow-up items** to the project backlog via `devjournal_backlog_add`
    for any findings that need to be addressed.
 

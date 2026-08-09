@@ -24,7 +24,7 @@ Generate a standup summary from recent coding activity across projects.
 
 5. **Compose the standup:**
 
-   ```
+   ```text
    ## Standup -- YYYY-MM-DD
 
    ### Done (Yesterday)
@@ -44,7 +44,8 @@ Generate a standup summary from recent coding activity across projects.
    `devjournal_daily_prepend`.
 
 7. **Log to the daily note** via `devjournal_daily_append`:
-   ```
+
+   ```text
    - Standup generated
    ```
 

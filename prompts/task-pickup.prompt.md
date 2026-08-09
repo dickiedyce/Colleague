@@ -15,7 +15,7 @@ Pick the next task from the backlog, load context, and begin implementation.
 2. **Identify the top candidates.** Select the 3 highest-priority unchecked
    backlog items and present them:
 
-   ```
+   ```text
    1. [high] Fix login validation -- Quick, blocks release
    2. [medium] Add error logging -- Medium effort, improves observability
    3. [low] Update README -- Quick, low impact
@@ -31,15 +31,18 @@ Pick the next task from the backlog, load context, and begin implementation.
 
 4. **Log the session start** via `devjournal_daily_append`:
 
-   ```
+   ```text
    ## <Project> -- <task description>
    - Started: <HH:MM>
    - Goal: <one-line from backlog item>
    - Backlog item: <full item text>
    ```
 
-5. **Begin implementation.** Work on the task as normal:
-   - Write code, run tests, make commits
+5. **Begin implementation (TDD).** Follow the red-green-refactor cycle:
+   - Write a failing test that describes the desired behaviour (red)
+   - Implement the minimum code to make it pass (green)
+   - Refactor if needed, keeping tests green
+   - Never write implementation code before a failing test exists for it
    - Log milestones to the daily note
    - Ask clarifying questions if needed
 

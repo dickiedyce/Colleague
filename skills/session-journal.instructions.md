@@ -29,7 +29,8 @@ Use them to keep a continuous record of work done in every coding session.
 1. Call `devjournal_project_context` with the project name to load overview,
    recent sessions, and open backlog items. Use this to orient the work.
 2. Call `devjournal_daily_append` with a short entry:
-   ```
+
+   ```text
    ## <Project> -- <brief topic>
    - Started: <HH:MM>
    - Goal: <one-line description>
@@ -38,7 +39,8 @@ Use them to keep a continuous record of work done in every coding session.
 ## Milestone logging
 
 1. Call `devjournal_daily_append` with a bullet summarising the milestone:
-   ```
+
+   ```text
    <HH:MM> -- <what was completed>
    ```
 
@@ -51,7 +53,7 @@ Use them to keep a continuous record of work done in every coding session.
 2. Append a link to the session note in the daily note via
    `devjournal_daily_append`:
 
-   ```
+   ```text
    Session note: [[YYYY-MM-DD <brief topic>]]
    ```
 

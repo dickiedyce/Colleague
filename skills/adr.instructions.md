@@ -34,7 +34,7 @@ Use them to capture architecture and design decisions as structured ADR notes.
 
 3. **Log to the daily note** via `devjournal_daily_append`:
 
-   ```
+   ```text
    - ADR created: [[ADR-NNN <Decision Title>]] -- <one-line summary>
    ```
 
@@ -46,10 +46,12 @@ Use them to capture architecture and design decisions as structured ADR notes.
 When a decision is replaced by a new one:
 
 1. **Update the old ADR** via `devjournal_append_to_note`:
-   ```
+
+   ```text
    ## Superseded
    This ADR has been superseded by [[ADR-NNN <New Title>]].
    ```
+
 2. **Create the new ADR** following the standard procedure above, and include
    a link back to the superseded ADR in the Links section.
 
