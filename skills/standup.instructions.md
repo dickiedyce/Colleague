@@ -1,12 +1,12 @@
 ---
-name: 'Standup Summary'
-description: 'Generate standup summaries from recent activity in the Obsidian vault'
-applyTo: '**'
+name: "Standup Summary"
+description: "Generate standup summaries from recent activity in the DevJournal journal"
+applyTo: "**"
 ---
 
 # Standup Summary
 
-You have access to MCP tools that interact with an Obsidian vault.
+You have access to DevJournal MCP tools prefixed with `devjournal_`.
 Use them to generate standup summaries from recent coding activity.
 
 ## When to generate a standup
@@ -17,18 +17,18 @@ Use them to generate standup summaries from recent coding activity.
 
 ## Standup generation procedure
 
-1. **Get the dashboard** via `project_dashboard` for a high-level view of
+1. **Get the dashboard** via `devjournal_dashboard` for a high-level view of
    all projects and recent activity.
 
 2. **Gather yesterday's activity.** Read yesterday's daily note via
-   `read_note` (search by date) to extract completed work, decisions, and
-   blockers.
+   `devjournal_read_note` (search by date) to extract completed work,
+   decisions, and blockers.
 
-3. **Gather open tasks.** Use `list_tasks` with `todo: true` to find
-   incomplete tasks. Optionally filter to the daily note with `daily: true`.
+3. **Gather open tasks.** Use `devjournal_backlog_list` for each active
+   project to find incomplete items.
 
-4. **Check for blockers.** Use `search_vault` with query `tag:#blocker`
-   or search for the word "blocked" in recent notes.
+4. **Check for blockers.** Use `devjournal_search` with query `blocked`
+   or `blocker` in recent notes.
 
 5. **Compose the standup** in three sections:
 
@@ -41,11 +41,12 @@ Use them to generate standup summaries from recent coding activity.
      and the user's stated goals.
 
    ### Blocked
-   - Any items tagged `#blocker` or noted as blocked.
+   - Any items noted as blocked.
    - "None" if there are no blockers.
 
 6. **Write the standup.** Prepend to today's daily note via
-   `daily_prepend`:
+   `devjournal_daily_prepend`:
+
    ```
    ## Standup -- YYYY-MM-DD
 
@@ -61,10 +62,10 @@ Use them to generate standup summaries from recent coding activity.
 
 ## Weekly summary variant
 
-When asked for a weekly summary, use `project_summary` with `days: 7` for
-each active project (identified via `project_dashboard`). Create a summary
-note that groups completed items by project, highlights recurring blockers,
-and notes velocity trends.
+When asked for a weekly summary, use `devjournal_project_summary` with
+`days: 7` for each active project (identified via `devjournal_dashboard`).
+Create a summary note that groups completed items by project, highlights
+recurring blockers, and notes velocity trends.
 
 ## Formatting rules
 

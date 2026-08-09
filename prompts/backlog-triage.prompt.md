@@ -12,7 +12,7 @@ Analyse a project's backlog and suggest a priority ordering.
 1. **Identify the project.** Use the current workspace context or ask the
    user which project to triage.
 
-2. **Load project context** via `mcp_codejournal_project_context` to
+2. **Load project context** via `devjournal_project_context` to
    understand the project state, recent work, and existing priorities.
 
 3. **Read the backlog** (included in context) and analyse each unchecked
@@ -33,12 +33,11 @@ Analyse a project's backlog and suggest a priority ordering.
 
 5. **Ask for confirmation.** The user may adjust the ordering or accept it.
 
-6. **Apply the ordering** by calling `mcp_codejournal_backlog_reorder`
-   with the `ids` array (preferred — uses `[#N]` markers that survive
-   text edits) or `items` array of substrings. Use
-   `mcp_codejournal_backlog_prioritise` for individual moves.
+6. **Apply the ordering** by calling `devjournal_backlog_reorder`
+   with the `ids` array of `[#YYYYMMDD-xxxx]` IDs in the desired order.
+   Use `devjournal_backlog_prioritise` for individual moves.
 
-7. **Log to the daily note** via `mcp_codejournal_daily_append`:
+7. **Log to the daily note** via `devjournal_daily_append`:
    ```
    - Backlog triage: <Project> -- reordered <count> items
    ```
@@ -49,7 +48,5 @@ Analyse a project's backlog and suggest a priority ordering.
   suggests otherwise.
 - Group related items together when their ordering doesn't matter.
 - Flag items that seem stale or unclear for the user to clarify.
-- Archive completed items via `mcp_codejournal_backlog_archive`
-  periodically to keep the active backlog readable.
-- Use `mcp_codejournal_backlog_open` to get a clean ID-based view of
+- Use `devjournal_backlog_list` to get a clean ID-based view of
   open items before ordering.

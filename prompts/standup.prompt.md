@@ -1,6 +1,6 @@
 ---
-name: 'Standup'
-description: 'Generate a standup summary from recent vault activity'
+name: "Standup"
+description: "Generate a standup summary from recent journal activity"
 ---
 
 # Standup
@@ -9,18 +9,18 @@ Generate a standup summary from recent coding activity across projects.
 
 ## Procedure
 
-1. **Get the dashboard** via `mcp_codejournal_project_dashboard` to see
+1. **Get the dashboard** via `devjournal_dashboard` to see
    all projects and their recent activity.
 
 2. **Read yesterday's daily note.** Search for yesterday's date
-   (YYYY-MM-DD format) via `mcp_codejournal_search_vault` and read the
-   matching daily note via `mcp_codejournal_read_note`.
+   (YYYY-MM-DD format) via `devjournal_search` and read the
+   matching daily note via `devjournal_read_note`.
 
-3. **Gather open tasks** via `mcp_codejournal_list_tasks` with
-   `todo: true` and `daily: true`.
+3. **Gather open tasks** via `devjournal_backlog_list` for each
+   active project.
 
-4. **Check for blockers** via `mcp_codejournal_search_vault` with query
-   `tag:#blocker` or the word "blocked".
+4. **Check for blockers** via `devjournal_search` with query
+   `blocked` or `blocker`.
 
 5. **Compose the standup:**
 
@@ -36,14 +36,14 @@ Generate a standup summary from recent coding activity across projects.
    - <carry-over items from yesterday>
 
    ### Blocked
-   - <any items tagged #blocker or noted as blocked>
+   - <any items noted as blocked>
    - None (if no blockers)
    ```
 
 6. **Write the standup.** Prepend to today's daily note via
-   `mcp_codejournal_daily_prepend`.
+   `devjournal_daily_prepend`.
 
-7. **Log to the daily note** via `mcp_codejournal_daily_append`:
+7. **Log to the daily note** via `devjournal_daily_append`:
    ```
    - Standup generated
    ```

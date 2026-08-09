@@ -3,8 +3,9 @@
 ## System Overview
 
 Colleague is a workflow layer that sits between the developer, the AI
-assistant, and an Obsidian vault. It uses structured instruction files to
-direct the AI's behaviour, and MCP tools to read and write vault content.
+assistant, and a DevJournal-managed journal directory. It uses structured
+instruction files to direct the AI's behaviour, and MCP tools to read and
+write journal content.
 
 ```
 +-------------------+
@@ -24,14 +25,14 @@ direct the AI's behaviour, and MCP tools to read and write vault content.
 +--------+----------+
          |
          v
-+-------------------+     +---------------------------+
-|  Obsidian-TS-MCP  |---->|  Obsidian CLI (v1.12+)    |
-|  (41 tools)      |     |  - read, write, search    |
-+--------+----------+     |  - properties, tasks      |
-         |                |  - daily notes, templates  |
-         v                +---------------------------+
 +-------------------+
-|  Obsidian Vault   |
+|  DevJournal       |
+|  (Zig binary)     |
++--------+----------+
+         |
+         v
++-------------------+
+|  Journal dir      |
 |  (markdown files) |
 +-------------------+
 ```
@@ -60,35 +61,34 @@ documentation types (ADRs, debug logs, etc.).
 Workflow prompts are invoked explicitly by the user in Chat. They
 orchestrate multi-step workflows like project setup and weekly reviews.
 
-### MCP Server (Obsidian-TS-MCP)
+### MCP Server (DevJournal)
 
-The MCP server wraps the Obsidian CLI binary and exposes 41 tools
-organised into these groups:
+DevJournal is a single Zig binary that exposes MCP tools for managing a
+coding journal. Tools are organised into these groups:
 
-| Group           | Tools | Purpose                                                                       |
-| --------------- | ----- | ----------------------------------------------------------------------------- |
-| Core            | 8     | Note CRUD, search, daily notes                                                |
-| Discovery       | 5     | Vault info, file listing, tags, backlinks, outlines                           |
-| Properties      | 4     | Frontmatter metadata read/write/list/delete                                   |
-| Tasks           | 2     | Task listing and toggling                                                     |
-| Daily Notes     | 2     | Daily note read and prepend                                                   |
-| Templates       | 2     | Template listing and reading                                                  |
-| Links           | 1     | Outgoing link discovery                                                       |
-| Tags            | 1     | Detailed tag info                                                             |
-| File/Bases      | 2     | File moving, base queries                                                     |
-| Project Mgmt    | 11    | Project CRUD, backlog add/read/open/done/done_bulk/archive/reorder/prioritise |
-| Context/Summary | 3     | Context loading, summaries, dashboard                                         |
+| Group           | Tools | Purpose                                                              |
+| --------------- | ----- | -------------------------------------------------------------------- |
+| Core            | 5     | Note CRUD, search, daily notes                                       |
+| Project Mgmt    | 7     | Project list/overview, backlog add/read/list/done/reorder/prioritise |
+| Context/Summary | 3     | Context loading, summaries, dashboard                                |
+| Sessions        | 2     | Session creation and listing                                         |
+| ADRs            | 1     | Architecture Decision Record creation                                |
 
-### Obsidian Vault
+### Journal Directory
 
-The vault is the persistent store. It contains:
+The journal is a plain directory of markdown files:
 
-- **Daily Notes** -- One per day, cross-project timeline
-- **Project folders** -- Per-project overview, backlog, session notes
-- **Standalone notes** -- ADRs, TILs, reviews, weekly summaries
+- **daily/** -- One per day, cross-project timeline
+- **sessions/** -- Per-session notes with work logs
+- **backlog.md** -- Per-project task list with deterministic IDs
+- **overview.md** -- Project metadata
+- **adr/** -- Architecture Decision Records
+- **notes/** -- Generic tagged notes (TILs, reviews, debug logs)
 
-The vault can be any Obsidian vault. The MCP server targets a specific
-vault via the `OBSIDIAN_VAULT` environment variable.
+The journal directory is managed entirely by DevJournal. No external
+applications are needed. The journal can be relocated anywhere on disk
+via `devjournal relocate` -- for example, into an Obsidian vault for
+visual browsing while DevJournal continues to read and write to it.
 
 ## Data Flow
 
@@ -97,57 +97,54 @@ vault via the `OBSIDIAN_VAULT` environment variable.
 ```
 User starts work
   --> Standing instruction activates
-  --> project_context(project)
+  --> devjournal_project_context()
   --> Returns: overview + recent sessions + open backlog
-  --> daily_append(session start entry)
+  --> devjournal_daily_append(session start entry)
 ```
 
 ### During work
 
 ```
 Milestone reached
-  --> daily_append(milestone summary)
+  --> devjournal_daily_append(milestone summary)
 
 Bug found
-  --> create_note(debug log)  [debug-log skill]
-  --> append_to_note(investigation steps)
+  --> devjournal_create_note(debug log)  [debug-log skill]
+  --> devjournal_daily_append(investigation steps)
 
 Decision made
-  --> create_note(ADR)  [adr skill]
+  --> devjournal_adr_create(title)  [adr skill]
 ```
 
 ### Session end
 
 ```
 Work complete
-  --> create_note(session note)
-  --> set_property(frontmatter)
-  --> backlog_done(completed items) or backlog_done_bulk(multiple)
-  --> backlog_add(follow-up items)
-  --> backlog_archive()  [periodically]
-  --> daily_append(session note link)
+  --> devjournal_session_create(topic)
+  --> devjournal_backlog_done(completed items)
+  --> devjournal_backlog_add(follow-up items)
+  --> devjournal_daily_append(session note link)
 ```
 
 ### Periodic workflows
 
 ```
 Weekly review
-  --> project_dashboard()
-  --> project_summary(project, days=7)  [for each active project]
-  --> create_note(weekly review)
+  --> devjournal_dashboard()
+  --> devjournal_project_summary(project, days=7)  [for each active project]
+  --> devjournal_create_note(weekly review)
 
 Backlog triage
-  --> project_context(project)
-  --> backlog_open(project)  [for ID-based reference]
+  --> devjournal_project_context(project)
+  --> devjournal_backlog_list(project)
   --> [AI analyses and suggests ordering]
-  --> backlog_reorder(project, ids=[...])  [bulk reorder]
-  --> or backlog_prioritise(project, id=N, position=P)  [single moves]
+  --> devjournal_backlog_reorder(ids=[...])
 ```
 
 ## Design Decisions
 
 1. **Markdown-first** -- All data is plain markdown. No databases, no
-   proprietary formats. The vault can be read, edited, and searched
+   proprietary formats. The journal can be read, edited, and searched
    with any text tool.
 
 2. **AI-side intelligence** -- Complex logic (prioritisation, summarisation,
@@ -158,10 +155,17 @@ Backlog triage
    installed independently. The standing instruction subsumes them by
    reference for a unified experience.
 
-4. **Single MCP server** -- All tools run through one server instance to
-   avoid registration conflicts and simplify configuration.
+4. **Single binary** -- DevJournal is a single Zig binary with no runtime
+   dependencies. No Node.js, no Obsidian, no external CLI required.
 
 5. **Convention over configuration** -- File naming patterns
-   (`YYYY-MM-DD <topic>.md`), folder structure (`Projects/<name>/`), and
-   frontmatter schemas are conventions enforced by instructions, not
-   server-side constraints.
+   (`YYYY-MM-DD <topic>.md`), directory structure (`daily/`, `sessions/`,
+   `adr/`), and ID formats (`[#YYYYMMDD-xxxx]`) are conventions enforced
+   by the tool, not manual setup.
+
+6. **Journal is portable** -- The journal starts co-located with the code
+   repo (`devjournal init --project <name>`). It can be relocated anywhere
+   on disk via `devjournal relocate <path>` -- for example, into an
+   Obsidian vault for visual browsing. DevJournal reads and writes to
+   whatever path it's pointed at; the journal remains plain markdown
+   regardless of location.

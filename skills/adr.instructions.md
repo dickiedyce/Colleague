@@ -1,12 +1,12 @@
 ---
-name: 'Architecture Decision Records'
-description: 'Capture architectural decisions with context, options, and consequences'
-applyTo: '**'
+name: "Architecture Decision Records"
+description: "Capture architectural decisions with context, options, and consequences"
+applyTo: "**"
 ---
 
 # Architecture Decision Records (ADRs)
 
-You have access to MCP tools that interact with an Obsidian vault.
+You have access to DevJournal MCP tools prefixed with `devjournal_`.
 Use them to capture architecture and design decisions as structured ADR notes.
 
 ## When to create an ADR
@@ -19,14 +19,10 @@ Use them to capture architecture and design decisions as structured ADR notes.
 
 ## ADR creation procedure
 
-1. **Determine the next ADR number.** Search for existing ADRs via
-   `search_vault` with query `tag:#adr` or `list_files` filtering to the
-   ADR folder. Find the highest existing ADR number and increment by one.
+1. **Create the ADR** via `devjournal_adr_create`:
+   - **Title:** The decision title (auto-numbered from existing ADRs)
 
-2. **Create the note** via `create_note`:
-   - **Name:** `ADR-<NNN> <Decision Title>`
-
-3. Write the note body with these sections:
+2. Write the note body with these sections:
    - **Status** -- One of: `proposed`, `accepted`, `deprecated`, `superseded`.
      Include the date.
    - **Context** -- The forces at play, the problem being solved.
@@ -36,47 +32,36 @@ Use them to capture architecture and design decisions as structured ADR notes.
    - **Consequences** -- Positive, negative, and neutral impacts.
    - **Links** -- Related ADRs, issues, PRs, documentation.
 
-4. **Set frontmatter** via `set_property`:
-   - `adr` (number) -- the ADR number
-   - `title` (text) -- the decision title
-   - `date` (date) -- today's date in YYYY-MM-DD format
-   - `status` (text) -- initial status, typically `proposed`
-   - `deciders` (text) -- who is involved in the decision
-   - `tags` (list) -- include `adr` and relevant domain tags
+3. **Log to the daily note** via `devjournal_daily_append`:
 
-5. **Log to the daily note** via `daily_append`:
    ```
-   - ADR created: [[ADR-<NNN> <Decision Title>]] -- <one-line summary>
+   - ADR created: [[ADR-NNN <Decision Title>]] -- <one-line summary>
    ```
 
-6. **Link from the session note** if one is active -- mention the ADR in the
+4. **Link from the session note** if one is active -- mention the ADR in the
    session's Work Log section.
 
 ## Superseding an ADR
 
 When a decision is replaced by a new one:
 
-1. **Update the old ADR** via `set_property`:
-   - Set `status` to `superseded`
-2. **Append a supersession note** to the old ADR via `append_to_note`:
+1. **Update the old ADR** via `devjournal_append_to_note`:
    ```
    ## Superseded
-   This ADR has been superseded by [[ADR-<NNN> <New Title>]].
+   This ADR has been superseded by [[ADR-NNN <New Title>]].
    ```
-3. **Create the new ADR** following the standard procedure above, and include
+2. **Create the new ADR** following the standard procedure above, and include
    a link back to the superseded ADR in the Links section.
 
 ## Accepting a proposed ADR
 
-When a proposed decision is confirmed:
-1. Set `status` to `accepted` via `set_property`.
-2. Append a status change note with the date via `append_to_note`.
+When a proposed decision is confirmed, append a status change note with the
+date via `devjournal_append_to_note`.
 
 ## Querying ADRs
 
-- To list all ADRs by status, use `search_vault` with `tag:#adr` and filter
-  by the `status` property.
-- When `query_base` is available, query the ADRs base for structured views.
+- Use `devjournal_search` with query `adr` to find all ADRs.
+- Use `devjournal_read_note` to read a specific ADR.
 
 ## Formatting rules
 

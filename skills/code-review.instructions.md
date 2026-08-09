@@ -1,12 +1,12 @@
 ---
-name: 'Code Review'
-description: 'Capture code review findings, feedback, and follow-up items'
-applyTo: '**'
+name: "Code Review"
+description: "Capture code review findings, feedback, and follow-up items"
+applyTo: "**"
 ---
 
 # Code Review
 
-You have access to MCP tools that interact with an Obsidian vault.
+You have access to DevJournal MCP tools prefixed with `devjournal_`.
 Use them to capture structured code review notes with categorised findings.
 
 ## When to create a review note
@@ -17,8 +17,9 @@ Use them to capture structured code review notes with categorised findings.
 
 ## Review note creation procedure
 
-1. **Create the note** via `create_note`:
-   - **Name:** `Projects/<Project>/YYYY-MM-DD Review -- <PR or topic>`
+1. **Create the note** via `devjournal_create_note`:
+   - **Title:** `YYYY-MM-DD Review -- <PR or topic>`
+   - **Tags:** `["review"]`
 
 2. Write the note body with these sections:
    - **Overview** -- PR number, repository, author, reviewer.
@@ -33,26 +34,15 @@ Use them to capture structured code review notes with categorised findings.
    - **Overall Assessment** -- Approve / Request Changes / Comment.
    - **Follow-up Items** -- Outstanding tasks as checkboxes.
 
-3. **Set frontmatter** via `set_property`:
-   - `project` (text) -- the project name
-   - `title` (text) -- PR title or review topic
-   - `date` (date) -- today's date
-   - `pr` (text) -- PR number or URL
-   - `repo` (text) -- repository name
-   - `author` (text) -- PR author
-   - `reviewer` (text) -- reviewer name
-   - `status` (text) -- `in-progress`
-   - `tags` (list) -- include `review`, the project name, and the repository
-
-4. **Log to the daily note** via `daily_append`:
+3. **Log to the daily note** via `devjournal_daily_append`:
    ```
-   - Review started: [[Projects/<Project>/YYYY-MM-DD Review -- <PR>]]
+   - Review started: [[YYYY-MM-DD Review -- <PR>]]
    ```
 
 ## Adding findings
 
-Append categorised findings via `append_to_note`. Each finding should be a
-task checkbox under the appropriate category heading:
+Append categorised findings via `devjournal_append_to_note`. Each finding
+should be a task checkbox under the appropriate category heading:
 
 ```
 ### Bugs
@@ -62,6 +52,7 @@ task checkbox under the appropriate category heading:
 ```
 
 Include:
+
 - **File and line reference** in bold.
 - **Description** of the issue.
 - **Impact** or risk level where relevant.
@@ -69,23 +60,20 @@ Include:
 
 ## Completing a review
 
-1. **Write the Overall Assessment** section via `append_to_note`.
-2. **Update frontmatter** via `set_property`:
-   - Set `status` to `complete`
-3. **Log completion** via `daily_append`:
+1. **Write the Overall Assessment** section via `devjournal_append_to_note`.
+2. **Log completion** via `devjournal_daily_append`:
    ```
-   - Review complete: [[Projects/<Project>/YYYY-MM-DD Review -- <PR>]] -- <approve/changes requested>
+   - Review complete: [[YYYY-MM-DD Review -- <PR>]] -- <approve/changes requested>
    ```
-4. **Add follow-up items** to the project backlog via `backlog_add` for
-   any findings that need to be addressed.
+3. **Add follow-up items** to the project backlog via `devjournal_backlog_add`
+   for any findings that need to be addressed.
 
 ## Tracking follow-ups
 
-- Use `list_tasks` with the review note to see outstanding items.
-- Toggle findings as addressed via `toggle_task`.
-  (Note: `toggle_task` is for checkboxes within the review note.  For
+- Use `devjournal_toggle_task` to mark findings as addressed within the
+  review note.
+  (Note: `toggle_task` is for checkboxes within the review note. For
   backlog items, always use `backlog_done` instead.)
-- When all follow-up items are resolved, set `status` to `closed`.
 
 ## Formatting rules
 

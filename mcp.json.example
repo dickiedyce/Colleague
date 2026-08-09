@@ -7,19 +7,10 @@
   //
   // Or to your workspace: .vscode/mcp.json
   "servers": {
-    "codeJournal": {
+    "devjournal": {
       "type": "stdio",
-      "command": "node",
-      "args": [
-        // Replace with the absolute path to your Obsidian-TS-MCP install
-        "/path/to/Obsidian-TS-MCP/dist/server.js"
-      ],
-      "env": {
-        // Must match the vault name exactly as shown in Obsidian
-        "OBSIDIAN_VAULT": "Code Journal",
-        // Optional: absolute path to the vault root (used by filesystem ops)
-        // "OBSIDIAN_VAULT_PATH": "/path/to/vault"
-      }
+      "command": "devjournal",
+      "args": ["mcp"]
     }
   }
 }

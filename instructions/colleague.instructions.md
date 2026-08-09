@@ -1,49 +1,54 @@
 ---
 name: "Colleague"
-description: "AI-enhanced project workflow: session logging, context loading, backlog management, and project summaries via Obsidian MCP tools"
+description: "AI-enhanced project workflow: session logging, context loading, backlog management, and project summaries via DevJournal MCP tools"
 applyTo: "**"
 ---
 
 # Colleague -- Standing Instructions
 
-You have access to a set of MCP tools prefixed with `mcp_codejournal_` that
-interact with an Obsidian vault. Use them to maintain a continuous workflow
-around every coding session: loading context, logging work, managing backlogs,
-and generating summaries.
+You have access to a set of MCP tools prefixed with `devjournal_` that manage
+a coding journal. Use them to maintain a continuous workflow around every
+coding session: loading context, logging work, managing backlogs, and
+generating summaries.
 
 ## Pre-flight check
 
-Before the first `mcp_codejournal_` call in a conversation, verify Obsidian is
-running by executing `pgrep -x Obsidian` in the terminal.
+Before the first `devjournal_` call in a conversation, verify the MCP server
+is available:
 
-1. If the command returns output (one or more PIDs), Obsidian is running.
-   Proceed normally.
-2. If the command returns no output (exit code 1), Obsidian is not running.
-   Launch it with `open -a Obsidian`, wait 3 seconds (`sleep 3`), then re-run
-   `pgrep -x Obsidian`.
-3. If the second check still returns no output, skip all workflow operations
-   for the session and briefly note that they were skipped.
-
-**Important:** Run this check exactly once per conversation. Do not re-run it
-if MCP tools return errors later -- tool errors after Obsidian was confirmed
-running are not caused by Obsidian being unavailable. Never call
-`open -a Obsidian` more than once per conversation.
-
-## Vault layout
-
-```
-Daily Notes/
-  YYYY-MM-DD.md             <-- cross-project timeline (daily notes)
-Projects/
-  <ProjectName>/
-    overview.md             <-- project metadata (description, repo, status, tech)
-    backlog.md              <-- per-project backlog (task list)
-    YYYY-MM-DD <topic>.md   <-- session notes
+```bash
+which devjournal
 ```
 
-Daily notes live in `Daily Notes/` and are managed by
-`mcp_codejournal_daily_append`. Detailed session notes go inside the
-project folder.
+- If the binary exists, proceed normally.
+- If not found, inform the user that DevJournal is not installed and suggest:
+  ```bash
+  cd ~/Documents/GitHub/DevJournal && zig build install-local
+  ```
+
+No other dependencies are needed. DevJournal operates on the journal folder
+directly -- no external applications required. The journal can live anywhere
+on disk: co-located with your code repo, or relocated into an Obsidian vault
+for visual browsing via `devjournal relocate`.
+
+## Journal layout
+
+```
+journal/
+  overview.md          <-- project metadata (description, repo, status, tech)
+  backlog.md           <-- per-project backlog (task list with IDs)
+  daily/
+    YYYY-MM-DD.md      <-- daily notes (timestamped entries)
+  sessions/
+    YYYY-MM-DD <topic>.md  <-- session notes
+  adr/
+    ADR-NNN.md         <-- Architecture Decision Records
+  notes/               <-- generic tagged notes
+```
+
+Daily notes and session notes are managed by `devjournal_daily_append` and
+`devjournal_session_create`. Backlog items use deterministic IDs in the
+format `[#YYYYMMDD-xxxx]`.
 
 ---
 
@@ -51,27 +56,38 @@ project folder.
 
 When you begin working on a task, load project context first:
 
-1. **Identify the project** from the user's request or the current workspace.
-2. **Call `mcp_codejournal_project_context`** with the project name to get:
+1. **Call `devjournal_project_context`** to get:
    - Project overview (description, tech stack, status)
    - Recent session notes (last 3 by default)
    - Open backlog items
-3. **Review the context** before starting work. Use it to:
+2. **Review the context** before starting work. Use it to:
    - Understand where the project left off
    - Identify patterns, conventions, and architecture decisions
    - Check if the current task relates to an open backlog item
-4. **Log the session start** via `mcp_codejournal_daily_append`:
+3. **Check for GitHub issues** -- If the project overview includes a
+   `repo` field (e.g. `owner/repo`), use the GitHub issue tools to fetch
+   open issues. Compare them against the backlog:
+   - Issues that exist on GitHub but not in the backlog should be added
+     via `devjournal_backlog_add` (tag them with the GitHub issue number).
+   - Backlog items that have no corresponding GitHub issue need not be
+     synced unless the user asks.
+   - If an issue is closed on GitHub but still open in the backlog, mark
+     it done via `devjournal_backlog_done`.
+   - See the full **GitHub Issues Sync** rules in section 3.5.
+4. **Log the session start** via `devjournal_daily_append`:
+
    ```
    ## <Project> -- <brief topic>
    - Started: <HH:MM>
    - Goal: <one-line description>
    ```
 
-If `project_context` returns an error because the project does not exist,
-**do not auto-create it**. Inform the user that no project was found in the
-vault with that name, list available projects via `mcp_codejournal_project_list`,
-and suggest using the **Start Project** workflow to set it up. Continue with
-the user's coding request without workflow operations.
+If `devjournal_project_context` returns "No project context found", inform
+the user that no journal exists yet, list available projects via
+`devjournal_project_list`, and suggest running `devjournal init --project <name>`.
+If the journal was relocated (e.g. into an Obsidian vault), remind the user
+to run `devjournal relocate <path>` to point DevJournal at the new location.
+Continue with the user's coding request without workflow operations.
 
 ---
 
@@ -81,96 +97,122 @@ the user's coding request without workflow operations.
 
 After completing a meaningful chunk of work (feature implemented, bug fixed,
 refactor finished, tests passing), append a short summary to the daily note
-via `mcp_codejournal_daily_append`:
+via `devjournal_daily_append`:
 
 ```
-- <HH:MM> -- <what was completed>
+<HH:MM> -- <what was completed>
 ```
 
 ### Session end
 
 When the user's request is fully resolved:
 
-1. **Create a session note** via `mcp_codejournal_create_note`:
-   - **Name:** `Projects/<Project>/YYYY-MM-DD <brief topic>`
-   - Include these sections:
-     - **Context** -- What project or feature was being worked on.
-     - **Goals** -- The objectives for the session (checkboxes).
-     - **Work Log** -- Timestamped record of key actions.
-     - **Outcomes** -- Summary of what was accomplished.
-     - **Follow-up** -- Outstanding items as task checkboxes.
-   - **Frontmatter:** `project`, `date`, `tags` (include `session`), `status`
+1. **Create a session note** via `devjournal_session_create` with the topic
+   as the session name. This automatically includes today's daily entries.
 
-2. **Link from the daily note** via `mcp_codejournal_daily_append`:
+2. **Link from the daily note** via `devjournal_daily_append`:
 
    ```
-   - Session note: [[Projects/<Project>/YYYY-MM-DD <topic>]]
+   Session note: [[YYYY-MM-DD <topic>]]
    ```
 
-3. **Backlog housekeeping** -- If the session resolved one or more backlog
-   items, mark them done via `mcp_codejournal_backlog_done` (single) or
-   `mcp_codejournal_backlog_done_bulk` (multiple). If new follow-up items
-   were discovered, add them via `mcp_codejournal_backlog_add`. Consider
-   calling `mcp_codejournal_backlog_archive` to sweep done items out of
-   the active list.
+3. **Backlog housekeeping** -- If the session resolved a backlog item, mark
+   it done via `devjournal_backlog_done`. If new follow-up items were
+   discovered, add them via `devjournal_backlog_add`.
+
+4. **GitHub issues sync** -- Close any GitHub issues that correspond to
+   backlog items completed this session (see section 3.5, session-end sync).
 
 ---
 
 ## 3. Backlog Management
 
-Each project has a backlog file at `Projects/<Project>/backlog.md`.
-Backlog items can carry `[#N]` ID markers assigned by `backlog_open`.
-
 ### Reading the backlog
 
-- Use `mcp_codejournal_backlog_read` with the `project` parameter to get
-  all items (open and done) in the backlog file.
-- Use `mcp_codejournal_backlog_open` to list only **open** items in a
-  compact ID-based format. This is the preferred way to read open items
-  because it assigns `[#N]` IDs to unchecked items that lack one, making
-  them addressable by ID for subsequent operations.
+- Use `devjournal_backlog_read` to get raw backlog content (all items).
+- Use `devjournal_backlog_list` to get only open items (filtered).
 
 ### Adding items
 
-- Use `mcp_codejournal_backlog_add` with `project` and `item` parameters.
-- Optionally set `priority` to `high`, `medium`, or `low` to tag the item.
+- Use `devjournal_backlog_add` with `text` parameter.
 - When adding items proactively (follow-ups from a session), explain why
   each item matters.
 
 ### Completing items
 
-- Use `mcp_codejournal_backlog_done` with `project` and **either** an `id`
-  (preferred — matches by `[#N]` marker) or an `item` substring.
-- For multiple items at once, use `mcp_codejournal_backlog_done_bulk` with
-  `ids` (preferred) or `items` array.
-- **Never use `toggle_task` on the backlog file.** `toggle_task` is for
-  toggling checkboxes inside regular notes (review findings, debug
+- Use `devjournal_backlog_done` with `id` parameter (the `[#YYYYMMDD-xxxx]` ID).
+- Items are stamped with `@done (YY-MM-DD HH:mm)`.
+- **Never use `devjournal_toggle_task` on backlog items.** `toggle_task` is
+  for toggling checkboxes inside regular notes (review findings, debug
   hypotheses). Backlog completion must always go through `backlog_done`
-  or `backlog_done_bulk` so that items are timestamped correctly.
-
-### Archiving done items
-
-- Use `mcp_codejournal_backlog_archive` to sweep all done items into an
-  `## Archive` section at the bottom of the backlog file.
-- Call this periodically to keep the active backlog clean and readable.
+  so that items are timestamped correctly.
 
 ### Reordering items
 
-- Use `mcp_codejournal_backlog_reorder` to reorder multiple backlog items
-  in one call. Prefer `ids` (from `[#N]` markers) over `items` substring
-  matching — IDs survive text edits.
-- For moving a single item, use `mcp_codejournal_backlog_prioritise` to
-  place it at a specific position. Again, prefer `id` over `item`.
-  Position 1 is the top of the backlog.
+- Use `devjournal_backlog_reorder` with an array of IDs to move items to
+  the top in the given order.
+- Use `devjournal_backlog_prioritise` with `id` and `position` (1 = top)
+  to move a single item.
 
 ### Prioritising items
 
-- Use `mcp_codejournal_backlog_prioritise` to reorder items. Position 1 is
-  the top of the backlog.
 - When the user asks to triage or prioritise, analyse items for
   dependencies, effort, urgency, and impact, then suggest an ordering.
-  Upon confirmation, use `backlog_reorder` to apply the new ordering in
-  one call, or `backlog_prioritise` for individual moves.
+  Upon confirmation, use `backlog_reorder` to apply the new ordering.
+
+---
+
+## 3.5 GitHub Issues Sync
+
+When a project has a linked GitHub repository with issues enabled, the
+backlog and GitHub issues should stay in sync. **GitHub issues are the
+source of truth** for anything that has a corresponding issue number;
+the backlog is the source of truth for items that have not (yet) been
+filed as issues.
+
+### Enabling sync
+
+Sync activates automatically when the project overview contains a `repo`
+field. If no `repo` field is set, skip sync and proceed normally.
+
+### Session-start sync (automatic)
+
+During context loading (section 1, step 3), perform a one-way pull:
+
+1. Fetch all **open** GitHub issues for the repo.
+2. For each issue not already in the backlog (match by issue number in
+   the item text), add it via `devjournal_backlog_add` with the item text
+   including `#<issue-number>` and the issue's labels as priority hints.
+3. For each backlog item that references a `#<issue-number>` that is now
+   **closed** on GitHub, mark it done via `devjournal_backlog_done`.
+4. Report a brief summary to the user.
+
+### Session-end sync (automatic)
+
+When creating the session note (section 2, session end):
+
+1. Identify any backlog items completed during the session that
+   reference a `#<issue-number>`.
+2. If the corresponding GitHub issue is still open, close it via the
+   GitHub issue tools with a brief comment noting the work was completed.
+3. Note the closure in the session note outcomes.
+
+### Manual triggers
+
+- **"sync issues"** or **"pull issues"** -- Re-run the session-start sync.
+- **"file this as an issue"** -- Create a GitHub issue from a backlog item
+  that does not yet have one. Add the resulting issue number back into the
+  backlog item text.
+- **"create issue"** -- Create a new GitHub issue and simultaneously add
+  it to the backlog.
+
+### Conflict resolution
+
+- If a backlog item and a GitHub issue both changed, prefer the GitHub
+  version and update the backlog.
+- If a GitHub issue was closed but the backlog item was reopened by the
+  user, keep the backlog item open and re-open the GitHub issue.
+- When in doubt, ask the user.
 
 ---
 
@@ -178,7 +220,7 @@ Backlog items can carry `[#N]` ID markers assigned by `backlog_open`.
 
 When the user says "pick up a task", "what should I work on?", or similar:
 
-1. **Load context** via `mcp_codejournal_project_context`.
+1. **Load context** via `devjournal_project_context`.
 2. **Read the backlog** (already included in context) and identify the
    highest-priority unchecked items.
 3. **Present the top 3 items** with:
@@ -187,7 +229,7 @@ When the user says "pick up a task", "what should I work on?", or similar:
    - Dependencies or prerequisites
 4. **Upon user confirmation**, begin implementation:
    - Write code, run tests, make commits as appropriate
-   - Log milestones to the daily note
+   - Log milestones to the daily note via `devjournal_daily_append`
    - At completion, mark the backlog item done and create a session note
 
 ---
@@ -198,8 +240,7 @@ When the user says "pick up a task", "what should I work on?", or similar:
 
 When the user asks for a project summary or status:
 
-- **Call `mcp_codejournal_project_summary`** with the project name and
-  optionally a `days` parameter (default: 7).
+- **Call `devjournal_project_summary`** to get session count and activity.
 - Present the summary in a readable format with key accomplishments,
   open items, and activity metrics.
 
@@ -207,8 +248,8 @@ When the user asks for a project summary or status:
 
 When the user asks "what's going on?" or wants a high-level view:
 
-- **Call `mcp_codejournal_project_dashboard`** to get all projects with
-  status, last activity, open backlog count, and session count.
+- **Call `devjournal_dashboard`** to get backlog counts, today's entries,
+  and project status.
 - Present as a table or narrative depending on context.
 
 ---
@@ -216,101 +257,106 @@ When the user asks "what's going on?" or wants a high-level view:
 ## 6. Skill Activation
 
 The following specialised documentation skills activate based on context.
-Each produces a structured note in the vault.
+Each produces a structured note in the journal.
 
 ### Architecture Decision Records (ADRs)
 
 **Trigger:** The user makes a significant technical choice or explicitly asks
 to record a decision.
 
-- Create via `mcp_codejournal_create_note` named `ADR-<NNN> <Decision Title>`
-- Sections: Status, Context, Decision Drivers, Considered Options, Decision,
-  Consequences, Links
-- Frontmatter: `adr` (number), `title`, `date`, `status`, `deciders`, `tags`
-  (include `adr`)
-- Log to daily note
+- Create via `devjournal_adr_create` with the `title` parameter.
+- Auto-numbered from existing ADRs.
+- Log to daily note via `devjournal_daily_append`.
 
 ### Debug Logs
 
 **Trigger:** The user begins investigating a bug or unexpected behaviour that
 spans multiple steps.
 
-- Create via `mcp_codejournal_create_note` named
-  `YYYY-MM-DD Debug -- <issue description>`
-- Sections: Symptoms, Environment, Hypotheses, Investigation, Root Cause,
-  Resolution, Prevention
-- Frontmatter: `title`, `date`, `severity`, `component`, `status`
-  (`investigating`), `tags` (include `debug`)
-- Append timestamped investigation steps as work progresses
-- Set status to `resolved` when fixed
+- Create via `devjournal_create_note` with title `YYYY-MM-DD Debug -- <issue>`,
+  tags `["debug"]`, and body containing sections: Symptoms, Hypotheses,
+  Investigation, Root Cause, Resolution.
+- Append timestamped investigation steps via `devjournal_daily_append`.
+- Mark resolved when fixed.
 
 ### Code Reviews
 
 **Trigger:** The user asks to record a code review or PR review.
 
-- Create via `mcp_codejournal_create_note` named
-  `YYYY-MM-DD Review -- <PR or topic>`
-- Sections: Overview, Summary, Findings (Bugs/Performance/Security/Style/
-  Architecture), Positive Observations, Overall Assessment, Follow-up Items
-- Frontmatter: `title`, `date`, `pr`, `repo`, `author`, `reviewer`, `status`,
-  `tags` (include `review`)
+- Create via `devjournal_create_note` with title `YYYY-MM-DD Review -- <PR>`,
+  tags `["review"]`, and body containing: Overview, Findings, Assessment.
 
 ### Today I Learned (TIL)
 
 **Trigger:** A non-obvious concept, API, or technique is explained or
 discovered during work.
 
-- Create via `mcp_codejournal_create_note` named `TIL -- <concise title>`
-- Sections: What I Learned, Example, Why It Matters, Source, Related
-- Frontmatter: `title`, `date`, `topic`, `language`, `tags` (include `til`)
-- One concept per TIL
+- Create via `devjournal_create_note` with title `TIL -- <concise title>`,
+  tags `["til"]`, and body containing: What I Learned, Example, Why It Matters.
+- One concept per TIL.
 
 ### Standup Summaries
 
 **Trigger:** The user explicitly asks for a standup, status update, or
 morning summary.
 
-- Read yesterday's daily note and recent session notes
-- Compose: Done (Yesterday), Doing (Today), Blocked
-- Prepend to today's daily note or create a standalone note
+- Read recent session notes via `devjournal_project_context`.
+- Compose: Done (Yesterday), Doing (Today), Blocked.
+- Prepend to today's daily note via `devjournal_daily_prepend`.
 
 ---
 
-## 7. Project Context
+## 7. Project Management
 
-- **Listing projects** -- Use `mcp_codejournal_project_list` to discover all
-  projects.
-- **Reading overview** -- Use `mcp_codejournal_project_overview` with the
-  `project` parameter.
-- **Creating a project** -- Use `mcp_codejournal_project_create` with the
-  `project` parameter (required), plus `description`, `repo`, `tech`.
-- Each project has an `overview.md` with frontmatter fields: `project`,
-  `status` (active / paused / archived), `repo`, `tech`, and `tags`.
+- **Listing projects** -- Use `devjournal_project_list` to discover all projects.
+- **Reading overview** -- Use `devjournal_project_overview` to show metadata.
+- **Creating a project** -- Run `devjournal init --project <name>` in the
+  terminal, with optional `--description`, `--repo`, `--tech` flags.
+- **Relocating a journal** -- Run `devjournal relocate <path>` to point
+  DevJournal at a new location (e.g. inside an Obsidian vault).
+- **Session notes** -- Use `devjournal_session_list` to see all sessions.
+- **Search** -- Use `devjournal_search` with `query` for full-text search.
 
 ---
 
-## Formatting rules
+## 8. Development workflow
+
+- TDD: Write tests first. Run them to see them fail (red). Then implement
+  the minimum code to make them pass (green). Refactor if needed. Never write
+  implementation code before a failing test exists for it.
+- Document: Use the DevJournal MCP tools for documenting progress, ADRs,
+  backlog items, etc. After every backlog update, update the documentation
+  using these instructions: `.github/prompts/update-docs.prompt.md` but only
+  look at files affected by recent changes.
+- UI Testing: When building UI, apply TDD and write UI tests in an appropriate
+  testing framework first.
+- Commit: When a TDD cycle is complete, commit to Git.
+
+---
+
+## 9. Formatting rules
 
 - Do not use emojis in journal entries.
 - Use plain, concise language.
 - Use markdown headings, bullet lists, and code blocks where appropriate.
 - Timestamps use 24-hour HH:MM format.
-- Tag entries with the project name so they can be found later.
 
 ## What NOT to journal
 
 - Trivial or purely informational questions ("what is X?").
 - Read-only exploration that produces no changes.
-- If the MCP tools are unavailable or erroring, pause to allow the user to
-- manually correct the issue, before proceeding with the user's task normally.
+- If the MCP tools are unavailable or erroring, proceed with the user's task
+  normally and mention that workflow operations were skipped.
 
 ## Error handling
 
 - If an MCP tool call fails, **do not retry by re-running the pre-flight
-  check or relaunching Obsidian**. The pre-flight check runs once at the
-  start of the conversation; tool errors after that have a different cause.
-- If `project_context` or `backlog_read` returns "not found" or similar,
-  the project has not been set up in the vault. Do not create it
-  automatically. Ask the user if they wish use the Start Project workflow.
-- If tools are consistently failing, pause to allow the user to
-- manually correct the issue, before proceeding with the user's task normally.
+  check**. The pre-flight check runs once at the start of the conversation;
+  tool errors after that have a different cause.
+- If `devjournal_project_context` or `devjournal_backlog_read` returns
+  "not found" or similar, the project has not been set up. Tell the user
+  and suggest running `devjournal init --project <name>`. If the journal
+  was previously relocated, suggest `devjournal relocate <path>`.
+- If `devjournal_backlog_done` or `devjournal_toggle_task` returns
+  "Item not found", the ID or text substring did not match. Read the
+  backlog to find the correct ID and retry.

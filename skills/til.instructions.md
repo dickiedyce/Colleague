@@ -1,12 +1,12 @@
 ---
-name: 'Today I Learned'
-description: 'Capture new knowledge encountered while coding as TIL notes'
-applyTo: '**'
+name: "Today I Learned"
+description: "Capture new knowledge encountered while coding as TIL notes"
+applyTo: "**"
 ---
 
 # Today I Learned (TIL)
 
-You have access to MCP tools that interact with an Obsidian vault.
+You have access to DevJournal MCP tools prefixed with `devjournal_`.
 Use them to capture new knowledge, techniques, or discoveries encountered
 during coding sessions as lightweight TIL notes.
 
@@ -22,12 +22,13 @@ during coding sessions as lightweight TIL notes.
 
 ## TIL creation procedure
 
-1. **Check for duplicates** first via `search_vault` with `tag:#til` and
+1. **Check for duplicates** first via `devjournal_search` with `til` and
    a keyword from the topic. Update existing TILs rather than creating
    duplicates.
 
-2. **Create the note** via `create_note`:
-   - **Name:** `Projects/TIL/TIL -- <concise title>`
+2. **Create the note** via `devjournal_create_note`:
+   - **Title:** `TIL -- <concise title>`
+   - **Tags:** `["til"]`
 
 3. Write the note body with these sections:
    - **What I Learned** -- Clear, concise explanation (2-5 sentences).
@@ -36,20 +37,13 @@ during coding sessions as lightweight TIL notes.
    - **Source** -- Where this was encountered (docs, blog, debugging).
    - **Related** -- Links to related TILs or documentation.
 
-4. **Set frontmatter** via `set_property`:
-   - `title` (text) -- the TIL title
-   - `date` (date) -- today's date
-   - `topic` (text) -- broad topic area (e.g., `typescript`, `git`,
-     `networking`, `testing`)
-   - `language` (text) -- programming language if applicable
-   - `tags` (list) -- include `til` and the topic
+4. **Log to the daily note** via `devjournal_daily_append`:
 
-5. **Log to the daily note** via `daily_append`:
    ```
-   - TIL: [[Projects/TIL/TIL -- <title>]]
+   - TIL: [[TIL -- <title>]]
    ```
 
-6. **Link from the session note** if one is active -- mention the TIL in
+5. **Link from the session note** if one is active -- mention the TIL in
    the session's Work Log or Outcomes section.
 
 ## Topic taxonomy
@@ -60,10 +54,10 @@ Use consistent, lowercase topic names. Preferred topics include:
 - `git`, `docker`, `kubernetes`, `ci-cd` (tooling)
 - `testing`, `debugging`, `performance` (practices)
 - `networking`, `security`, `databases` (domains)
-- `obsidian`, `vscode`, `terminal`, `mcp` (tools)
+- `devjournal`, `vscode`, `terminal`, `mcp` (tools)
 
-If a new topic is needed, check existing topics first via `get_tags` to
-maintain consistency.
+If a new topic is needed, check existing topics first via `devjournal_search`
+to maintain consistency.
 
 ## Code examples
 

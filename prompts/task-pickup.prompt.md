@@ -9,7 +9,7 @@ Pick the next task from the backlog, load context, and begin implementation.
 
 ## Procedure
 
-1. **Load project context** via `mcp_codejournal_project_context` to
+1. **Load project context** via `devjournal_project_context` to
    understand current state, recent sessions, and open backlog items.
 
 2. **Identify the top candidates.** Select the 3 highest-priority unchecked
@@ -29,7 +29,7 @@ Pick the next task from the backlog, load context, and begin implementation.
 3. **User selects a task.** If the user doesn't specify, recommend the
    highest-priority item.
 
-4. **Log the session start** via `mcp_codejournal_daily_append`:
+4. **Log the session start** via `devjournal_daily_append`:
 
    ```
    ## <Project> -- <task description>
@@ -44,12 +44,9 @@ Pick the next task from the backlog, load context, and begin implementation.
    - Ask clarifying questions if needed
 
 6. **On completion:**
-   - Mark the backlog item done via `mcp_codejournal_backlog_done` (single
-     item) or `mcp_codejournal_backlog_done_bulk` (multiple items)
-   - Add follow-up items via `mcp_codejournal_backlog_add`
-   - Call `mcp_codejournal_backlog_archive` to sweep done items out of the
-     active list
-   - Create a session note with full work log
+   - Mark the backlog item done via `devjournal_backlog_done`
+   - Add follow-up items via `devjournal_backlog_add`
+   - Create a session note via `devjournal_session_create`
    - Link from the daily note
 
 ## Guidelines

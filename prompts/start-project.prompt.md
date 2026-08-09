@@ -1,11 +1,11 @@
 ---
-name: 'Start Project'
-description: 'Interactive setup for a new project in the Code Journal vault'
+name: "Start Project"
+description: "Interactive setup for a new project in the DevJournal journal"
 ---
 
 # Start Project
 
-Set up a new project in the Code Journal vault with full scaffolding.
+Set up a new project in the DevJournal journal with full scaffolding.
 
 ## Procedure
 
@@ -15,26 +15,29 @@ Set up a new project in the Code Journal vault with full scaffolding.
    - Repository URL (optional)
    - Tech stack as comma-separated list (optional)
 
-2. **Create the project** via `mcp_codejournal_project_create` with the
-   collected information.
+2. **Create the project** by running in the terminal:
+
+   ```bash
+   devjournal init --project <name> --description "<desc>" --repo <owner/repo> --tech "<comma,list>"
+   ```
+
+   Omit `--repo` and `--tech` if not provided.
 
 3. **Seed the backlog.** Ask the user if they have initial tasks to add.
-   For each item, call `mcp_codejournal_backlog_add` with an appropriate
+   For each item, call `devjournal_backlog_add` with an appropriate
    priority.
 
-4. **Create the first session note** via `mcp_codejournal_create_note`:
-   - **Name:** `Projects/<Project>/YYYY-MM-DD Project Setup`
-   - **Content:** Document the project setup decisions, initial backlog,
-     and goals.
-   - **Frontmatter:** `project`, `date`, `tags: [session, setup]`,
-     `status: complete`
+4. **Create the first session note** via `devjournal_session_create`:
+   - **Topic:** `Project Setup`
+   - This automatically captures today's daily entries as the session log.
 
-5. **Log to the daily note** via `mcp_codejournal_daily_append`:
+5. **Log to the daily note** via `devjournal_daily_append`:
+
    ```
    ## <Project> -- Project Setup
    - Created project: <Project>
    - Initial backlog: <count> items
-   - Session note: [[Projects/<Project>/YYYY-MM-DD Project Setup]]
+   - Session note: [[YYYY-MM-DD Project Setup]]
    ```
 
 6. **Confirm completion** to the user with a summary of what was created.

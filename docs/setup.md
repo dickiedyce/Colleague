@@ -2,44 +2,60 @@
 
 ## Prerequisites
 
-| Requirement | Version | Notes |
-|-------------|---------|-------|
-| Obsidian | 1.12+ | Catalyst licence required for CLI |
-| Node.js | 18+ | For running the MCP server |
-| VS Code | Latest | With GitHub Copilot extension |
-| Copilot | Agent mode | MCP tool support required |
+| Requirement | Version    | Notes                               |
+| ----------- | ---------- | ----------------------------------- |
+| Zig         | 0.13+      | For building DevJournal from source |
+| VS Code     | Latest     | With GitHub Copilot extension       |
+| Copilot     | Agent mode | MCP tool support required           |
 
-## Step 1: Install Obsidian CLI
-
-1. Open Obsidian Settings.
-2. Navigate to **General > Command line interface**.
-3. Enable the CLI.
-4. Verify it works: `obsidian --help` in your terminal.
-
-## Step 2: Build the MCP server
+## Step 1: Build DevJournal
 
 ```bash
-git clone https://github.com/dickiedyce/obsidian-ts-mcp
-cd obsidian-ts-mcp
-npm install
-npm run build
-npm test  # verify all tests pass
+git clone https://github.com/dickiedyce/DevJournal
+cd DevJournal
+zig build install-local
 ```
 
-## Step 3: Create an Obsidian vault (if needed)
+Verify it works: `which devjournal` should return a path.
 
-Create a new vault in Obsidian named "Code Journal" (or any name).
-The vault should have a `Daily Notes/` folder configured:
+## Step 2: Initialise a journal
 
-1. Enable the **Daily Notes** core plugin in Obsidian.
-2. Set the daily note folder to `Daily Notes`.
-3. Set the date format to `YYYY-MM-DD`.
+In your code repository, run:
 
-Optionally, install the vault template from
-[Obsidian-Skills](https://github.com/dickiedyce/obsidian-skills) to get
-Templates and Base query views.
+```bash
+cd ~/Documents/GitHub/MyProject
+devjournal init --project MyProject
+```
 
-## Step 4: Configure the MCP server
+This creates a `journal/` directory in the current working directory with:
+
+- `overview.md` -- project metadata
+- `backlog.md` -- task list
+- `daily/` -- daily notes directory
+- `sessions/` -- session notes directory
+- `adr/` -- Architecture Decision Records directory
+- `notes/` -- generic tagged notes directory
+
+You can also set optional metadata during init:
+
+```bash
+devjournal init --project MyProject --description "One-liner" --repo owner/repo --tech "TypeScript, React"
+```
+
+### Optional: Relocate the journal into an Obsidian vault
+
+If you use Obsidian for visual browsing, you can move the journal into
+your vault while DevJournal continues to read and write to it:
+
+```bash
+devjournal relocate /path/to/obsidian-vault/MyProject/journal
+```
+
+After relocation, all `devjournal` commands (and MCP tools) read from and
+write to the vault path. The journal stays plain markdown -- Obsidian is
+purely a viewer.
+
+## Step 3: Configure the MCP server
 
 ### User-level configuration (recommended)
 
@@ -48,21 +64,14 @@ Create or edit `~/Library/Application Support/Code/User/mcp.json` (macOS):
 ```json
 {
   "servers": {
-    "codeJournal": {
+    "devjournal": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/obsidian-ts-mcp/dist/server.js"],
-      "env": {
-        "OBSIDIAN_VAULT": "Code Journal",
-        "OBSIDIAN_VAULT_PATH": "/absolute/path/to/vault"
-      }
+      "command": "devjournal",
+      "args": ["mcp"]
     }
   }
 }
 ```
-
-Replace `/absolute/path/to/obsidian-ts-mcp` with the actual path.
-`OBSIDIAN_VAULT_PATH` is optional; if unset, the path is resolved via the CLI.
 
 ### Workspace-level configuration
 
@@ -71,42 +80,16 @@ Alternatively, create `.vscode/mcp.json` in your project:
 ```json
 {
   "servers": {
-    "codeJournal": {
+    "devjournal": {
       "type": "stdio",
-      "command": "node",
-      "args": ["${userHome}/path/to/obsidian-ts-mcp/dist/server.js"],
-      "env": {
-        "OBSIDIAN_VAULT": "Code Journal"
-      }
+      "command": "devjournal",
+      "args": ["mcp"]
     }
   }
 }
 ```
 
-### Multi-vault configuration
-
-To use multiple vaults, add separate server entries:
-
-```json
-{
-  "servers": {
-    "codeJournal": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["/path/to/dist/server.js"],
-      "env": { "OBSIDIAN_VAULT": "Code Journal" }
-    },
-    "personalNotes": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["/path/to/dist/server.js"],
-      "env": { "OBSIDIAN_VAULT": "Personal Notes" }
-    }
-  }
-}
-```
-
-## Step 5: Install the standing instruction
+## Step 4: Install the standing instruction
 
 ```bash
 cp instructions/colleague.instructions.md \
@@ -114,10 +97,11 @@ cp instructions/colleague.instructions.md \
 ```
 
 On other platforms:
+
 - **Linux:** `~/.config/Code/User/prompts/`
 - **Windows:** `%APPDATA%\Code\User\prompts\`
 
-## Step 6: Install workflow prompts (optional)
+## Step 5: Install workflow prompts (optional)
 
 ```bash
 cp prompts/*.prompt.md \
@@ -126,7 +110,7 @@ cp prompts/*.prompt.md \
 
 Or install selectively -- only the prompts you plan to use.
 
-## Step 7: Install skill files (optional)
+## Step 6: Install skill files (optional)
 
 For individual skills:
 
@@ -136,27 +120,27 @@ cp skills/session-journal.instructions.md \
 ```
 
 Note: The standing instruction (`colleague.instructions.md`) already
-includes the core behaviour of all skills.  Installing individual skill
+includes the core behaviour of all skills. Installing individual skill
 files is only needed if you want the standalone versions (e.g., for a
 workspace that doesn't use the full Colleague workflow).
 
 ## Verification
 
-1. **Obsidian running:** `pgrep -x Obsidian` should return a PID.
+1. **DevJournal binary:** `which devjournal` should return a path.
 2. **MCP server:** In Copilot Chat, the tools should appear as
-   `mcp_codejournal_*` (e.g., `mcp_codejournal_project_list`).
+   `devjournal_*` (e.g., `devjournal_project_list`).
 3. **Standing instruction:** Start a new Chat conversation and begin
-   working on a task.  The AI should call `project_context` and
-   `daily_append` automatically.
+   working on a task. The AI should call `devjournal_project_context` and
+   `devjournal_daily_append` automatically.
 4. **Workflow prompt:** Type `/start-project` or similar in Chat to verify
    prompt files load correctly.
 
 ## Troubleshooting
 
-| Problem | Solution |
-|---------|----------|
-| Tools not appearing | Check `mcp.json` path is correct; restart VS Code |
-| "Obsidian CLI error" | Ensure Obsidian is running and CLI is enabled |
-| "Command timed out" | Obsidian may be busy; try again |
-| "Vault not found" | Verify `OBSIDIAN_VAULT` matches the vault name exactly |
-| Instruction not activating | Check `applyTo: '**'` is present in frontmatter |
+| Problem                         | Solution                                                          |
+| ------------------------------- | ----------------------------------------------------------------- |
+| Tools not appearing             | Check `mcp.json` path is correct; restart VS Code                 |
+| "devjournal: command not found" | Run `zig build install-local` in the DevJournal repo              |
+| "No project context found"      | Run `devjournal init --project <name>` in the workspace           |
+| Journal not at expected path    | Run `devjournal relocate <path>` to point at the correct location |
+| Instruction not activating      | Check `applyTo: '**'` is present in frontmatter                   |
