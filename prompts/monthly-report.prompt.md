@@ -9,11 +9,11 @@ Generate a comprehensive monthly report with metrics across all projects.
 
 ## Procedure
 
-1. **Get the dashboard** via `devjournal_dashboard` to see
-   all projects.
+1. **Get the dashboard** by running `devjournal dashboard` in the
+   terminal to see all projects.
 
-2. **For each project with activity in the past 30 days**, call
-   `devjournal_project_summary` with `days: 30`.
+2. **For each project with activity in the past 30 days**, run
+   `devjournal project summary` in the terminal.
 
 3. **Gather metrics** from the summaries:
    - Total sessions per project
@@ -25,6 +25,7 @@ Generate a comprehensive monthly report with metrics across all projects.
 4. **Compose the monthly report:**
 
    ### Executive Summary
+
    - Date range
    - Projects active
    - Total sessions
@@ -39,23 +40,28 @@ Generate a comprehensive monthly report with metrics across all projects.
    - Current status and health
 
    ### Knowledge Captured
+
    - ADRs: list with title and status
    - TILs: list with topic
    - Debug logs: list with severity and resolution
 
    ### Trends
+
    - Most active projects
    - Recurring patterns or concerns
    - Stale projects needing attention
 
    ### Priorities for Next Month
+
    - Top items from each active project's backlog
 
-5. **Create the report note** via `devjournal_create_note`:
-   - **Title:** `YYYY-MM Monthly Report`
-   - **Tags:** `["monthly-report"]`
+5. **Create the report note** by running in the terminal:
 
-6. **Log to the daily note** via `devjournal_daily_append`:
+   ```bash
+   devjournal note create "YYYY-MM Monthly Report" monthly-report --body "<report content>"
+   ```
+
+6. **Log to the daily note** via `devjournal daily append`:
 
    ```text
    - Monthly report: [[YYYY-MM Monthly Report]]

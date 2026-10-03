@@ -12,8 +12,10 @@ Analyse a project's backlog and suggest a priority ordering.
 1. **Identify the project.** Use the current workspace context or ask the
    user which project to triage.
 
-2. **Load project context** via `devjournal_project_context` to
-   understand the project state, recent work, and existing priorities.
+2. **Load project context.** Run `devjournal project overview` in the
+   terminal, plus `devjournal backlog list` and `devjournal session list`
+   for full context. Review the output to understand the project state,
+   recent work, and existing priorities.
 
 3. **Read the backlog** (included in context) and analyse each unchecked
    item for:
@@ -33,11 +35,11 @@ Analyse a project's backlog and suggest a priority ordering.
 
 5. **Ask for confirmation.** The user may adjust the ordering or accept it.
 
-6. **Apply the ordering** by calling `devjournal_backlog_reorder`
-   with the `ids` array of `[#YYYYMMDD-xxxx]` IDs in the desired order.
-   Use `devjournal_backlog_prioritise` for individual moves.
+6. **Apply the ordering** by running `devjournal backlog reorder` in the
+   terminal with the `[#YYYYMMDD-xxxx]` IDs in the desired order.
+   Use `devjournal backlog prioritise` for individual moves.
 
-7. **Log to the daily note** via `devjournal_daily_append`:
+7. **Log to the daily note** via `devjournal daily append`:
 
    ```text
    - Backlog triage: <Project> -- reordered <count> items
@@ -49,5 +51,5 @@ Analyse a project's backlog and suggest a priority ordering.
   suggests otherwise.
 - Group related items together when their ordering doesn't matter.
 - Flag items that seem stale or unclear for the user to clarify.
-- Use `devjournal_backlog_list` to get a clean ID-based view of
-  open items before ordering.
+- Run `devjournal backlog list` in the terminal to get a clean ID-based
+  view of open items before ordering.

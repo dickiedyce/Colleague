@@ -6,7 +6,7 @@
 | ----------- | ---------- | ----------------------------------- |
 | Zig         | 0.13+      | For building DevJournal from source |
 | VS Code     | Latest     | With GitHub Copilot extension       |
-| Copilot     | Agent mode | MCP tool support required           |
+| Copilot     | Agent mode | Required for agentic workflows        |
 
 ## Step 1: Build DevJournal
 
@@ -51,45 +51,11 @@ your vault while DevJournal continues to read and write to it:
 devjournal relocate /path/to/obsidian-vault/MyProject/journal
 ```
 
-After relocation, all `devjournal` commands (and MCP tools) read from and
+After relocation, all `devjournal` commands read from and
 write to the vault path. The journal stays plain markdown -- Obsidian is
 purely a viewer.
 
-## Step 3: Configure the MCP server
-
-### User-level configuration (recommended)
-
-Create or edit `~/Library/Application Support/Code/User/mcp.json` (macOS):
-
-```json
-{
-  "servers": {
-    "devjournal": {
-      "type": "stdio",
-      "command": "devjournal",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-### Workspace-level configuration
-
-Alternatively, create `.vscode/mcp.json` in your project:
-
-```json
-{
-  "servers": {
-    "devjournal": {
-      "type": "stdio",
-      "command": "devjournal",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-## Step 4: Install the standing instruction
+## Step 3: Install the standing instruction
 
 ```bash
 cp instructions/colleague.instructions.md \
@@ -101,7 +67,7 @@ On other platforms:
 - **Linux:** `~/.config/Code/User/prompts/`
 - **Windows:** `%APPDATA%\Code\User\prompts\`
 
-## Step 5: Install workflow prompts (optional)
+## Step 4: Install workflow prompts (optional)
 
 ```bash
 cp prompts/*.prompt.md \
@@ -110,7 +76,7 @@ cp prompts/*.prompt.md \
 
 Or install selectively -- only the prompts you plan to use.
 
-## Step 6: Install skill files (optional)
+## Step 5: Install skill files (optional)
 
 For individual skills:
 
@@ -127,11 +93,10 @@ workspace that doesn't use the full Colleague workflow).
 ## Verification
 
 1. **DevJournal binary:** `which devjournal` should return a path.
-2. **MCP server:** In Copilot Chat, the tools should appear as
-   `devjournal_*` (e.g., `devjournal_project_list`).
+2. **CLI commands:** Run `devjournal project list` to verify the CLI works.
 3. **Standing instruction:** Start a new Chat conversation and begin
-   working on a task. The AI should call `devjournal_project_context` and
-   `devjournal_daily_append` automatically.
+   working on a task. The AI should run `devjournal project overview` and
+   `devjournal daily append` automatically.
 4. **Workflow prompt:** Type `/start-project` or similar in Chat to verify
    prompt files load correctly.
 
@@ -139,7 +104,6 @@ workspace that doesn't use the full Colleague workflow).
 
 | Problem                         | Solution                                                          |
 | ------------------------------- | ----------------------------------------------------------------- |
-| Tools not appearing             | Check `mcp.json` path is correct; restart VS Code                 |
 | "devjournal: command not found" | Run `zig build install-local` in the DevJournal repo              |
 | "No project context found"      | Run `devjournal init --project <name>` in the workspace           |
 | Journal not at expected path    | Run `devjournal relocate <path>` to point at the correct location |

@@ -5,7 +5,7 @@ description: "Interactive setup for a new project in the DevJournal journal"
 
 # Start Project
 
-Set up a new project in the DevJournal journal with full scaffolding.
+Set up a new project in the DevJournal CLI journal with full scaffolding.
 
 ## Procedure
 
@@ -45,18 +45,18 @@ Set up a new project in the DevJournal journal with full scaffolding.
    Remove the now-empty local `journal/` directory if it remains.
 
 5. **Seed the backlog.** Ask the user if they have initial tasks to add.
-   For each item, call `devjournal_backlog_add` with an appropriate
-   priority.
+   For each item, run `devjournal backlog add` in the terminal.
 
    Remind the user that this project follows TDD by default: tests
    first, then implementation. Mention this so initial tasks can be
    framed as testable outcomes.
 
-6. **Create the first session note** via `devjournal_session_create`:
+6. **Create the first session note** by running `devjournal session create`
+   in the terminal:
    - **Topic:** `Project Setup`
    - This automatically captures today's daily entries as the session log.
 
-7. **Log to the daily note** via `devjournal_daily_append`:
+7. **Log to the daily note** via `devjournal daily append`:
 
    ```text
    ## <Project> -- Project Setup

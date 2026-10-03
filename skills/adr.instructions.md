@@ -6,8 +6,7 @@ applyTo: "**"
 
 # Architecture Decision Records (ADRs)
 
-You have access to DevJournal MCP tools prefixed with `devjournal_`.
-Use them to capture architecture and design decisions as structured ADR notes.
+Use the DevJournal CLI to capture architecture and design decisions as structured ADR notes.
 
 ## When to create an ADR
 
@@ -19,7 +18,7 @@ Use them to capture architecture and design decisions as structured ADR notes.
 
 ## ADR creation procedure
 
-1. **Create the ADR** via `devjournal_adr_create`:
+1. **Create the ADR** by running `devjournal adr create` in the terminal:
    - **Title:** The decision title (auto-numbered from existing ADRs)
 
 2. Write the note body with these sections:
@@ -32,7 +31,7 @@ Use them to capture architecture and design decisions as structured ADR notes.
    - **Consequences** -- Positive, negative, and neutral impacts.
    - **Links** -- Related ADRs, issues, PRs, documentation.
 
-3. **Log to the daily note** via `devjournal_daily_append`:
+3. **Log to the daily note** by running `devjournal daily append` in the terminal:
 
    ```text
    - ADR created: [[ADR-NNN <Decision Title>]] -- <one-line summary>
@@ -45,7 +44,7 @@ Use them to capture architecture and design decisions as structured ADR notes.
 
 When a decision is replaced by a new one:
 
-1. **Update the old ADR** via `devjournal_append_to_note`:
+1. **Update the old ADR** by running `devjournal note append` in the terminal:
 
    ```text
    ## Superseded
@@ -58,12 +57,12 @@ When a decision is replaced by a new one:
 ## Accepting a proposed ADR
 
 When a proposed decision is confirmed, append a status change note with the
-date via `devjournal_append_to_note`.
+date by running `devjournal note append` in the terminal.
 
 ## Querying ADRs
 
-- Use `devjournal_search` with query `adr` to find all ADRs.
-- Use `devjournal_read_note` to read a specific ADR.
+- Run `devjournal search adr` in the terminal to find all ADRs.
+- Use `devjournal search` or read the file directly to view a specific ADR.
 
 ## Formatting rules
 

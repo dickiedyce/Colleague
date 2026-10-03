@@ -9,15 +9,17 @@ Generate a comprehensive weekly review across all active projects.
 
 ## Procedure
 
-1. **Get the dashboard** via `devjournal_dashboard` to see all
-   projects with their current status and activity levels.
+1. **Get the dashboard** by running `devjournal dashboard` in the
+   terminal to see all projects with their current status and
+   activity levels.
 
-2. **For each active project with recent activity**, call
-   `devjournal_project_summary` with `days: 7` to get session details.
+2. **For each active project with recent activity**, run
+   `devjournal project summary` in the terminal to get session details.
 
 3. **Compose the weekly review** with these sections:
 
    ### Overview
+
    - Date range (Monday to today)
    - Total sessions across all projects
    - Projects worked on
@@ -31,19 +33,23 @@ Generate a comprehensive weekly review across all active projects.
    - Any blockers or concerns
 
    ### Highlights
+
    - Most significant achievements of the week
    - Decisions made (ADRs created)
    - Things learned (TILs created)
 
    ### Next Week
+
    - Top priorities per project (from open backlogs)
    - Items that need attention
 
-4. **Create a review note** via `devjournal_create_note`:
-   - **Title:** `YYYY-MM-DD Weekly Review`
-   - **Tags:** `["weekly-review"]`
+4. **Create a review note** by running in the terminal:
 
-5. **Log to the daily note** via `devjournal_daily_append`:
+   ```bash
+   devjournal note create "YYYY-MM-DD Weekly Review" weekly-review --body "<review content>"
+   ```
+
+5. **Log to the daily note** via `devjournal daily append`:
 
    ```text
    - Weekly review: [[YYYY-MM-DD Weekly Review]]

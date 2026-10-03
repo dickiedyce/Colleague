@@ -4,8 +4,8 @@
 
 Colleague is a workflow layer that sits between the developer, the AI
 assistant, and a DevJournal-managed journal directory. It uses structured
-instruction files to direct the AI's behaviour, and MCP tools to read and
-write journal content.
+instruction files to direct the AI's behaviour, and DevJournal CLI commands
+to read and write journal content.
 
 ```text
 +-------------------+
@@ -20,13 +20,7 @@ write journal content.
          |                |  - Skill files             |
          v                +---------------------------+
 +-------------------+
-|  MCP Protocol     |
-|  (stdio transport)|
-+--------+----------+
-         |
-         v
-+-------------------+
-|  DevJournal       |
+|  DevJournal CLI   |
 |  (Zig binary)     |
 +--------+----------+
          |
@@ -61,14 +55,14 @@ documentation types (ADRs, debug logs, etc.).
 Workflow prompts are invoked explicitly by the user in Chat. They
 orchestrate multi-step workflows like project setup and weekly reviews.
 
-### MCP Server (DevJournal)
+### DevJournal CLI
 
-DevJournal is a single Zig binary that exposes MCP tools for managing a
-coding journal. Tools are organised into these groups:
+DevJournal is a single Zig binary that provides CLI commands for managing a
+coding journal. Commands are organised into these groups:
 
-| Group           | Tools | Purpose                                                              |
+| Group           | Commands | Purpose                                                            |
 | --------------- | ----- | -------------------------------------------------------------------- |
-| Core            | 5     | Note CRUD, search, daily notes                                       |
+| Core            | 5     | Note CRUD, search, daily notes                                      |
 | Project Mgmt    | 7     | Project list/overview, backlog add/read/list/done/reorder/prioritise |
 | Context/Summary | 3     | Context loading, summaries, dashboard                                |
 | Sessions        | 2     | Session creation and listing                                         |
@@ -85,7 +79,7 @@ The journal is a plain directory of markdown files:
 - **adr/** -- Architecture Decision Records
 - **notes/** -- Generic tagged notes (TILs, reviews, debug logs)
 
-The journal directory is managed entirely by DevJournal. No external
+The journal directory is managed entirely by the DevJournal CLI. No external
 applications are needed. The journal can be relocated anywhere on disk
 via `devjournal relocate` -- for example, into an Obsidian vault for
 visual browsing while DevJournal continues to read and write to it.
@@ -97,48 +91,48 @@ visual browsing while DevJournal continues to read and write to it.
 ```text
 User starts work
   --> Standing instruction activates
-  --> devjournal_project_context()
+  --> Run `devjournal project overview` in the terminal
   --> Returns: overview + recent sessions + open backlog
-  --> devjournal_daily_append(session start entry)
+  --> Run `devjournal daily append` with session start entry
 ```
 
 ### During work
 
 ```text
 Milestone reached
-  --> devjournal_daily_append(milestone summary)
+  --> Run `devjournal daily append` with milestone summary
 
 Bug found
-  --> devjournal_create_note(debug log)  [debug-log skill]
-  --> devjournal_daily_append(investigation steps)
+  --> Run `devjournal note create "title" debug`  [debug-log skill]
+  --> Run `devjournal daily append` with investigation steps
 
 Decision made
-  --> devjournal_adr_create(title)  [adr skill]
+  --> Run `devjournal adr create "title"`  [adr skill]
 ```
 
 ### Session end
 
 ```text
 Work complete
-  --> devjournal_session_create(topic)
-  --> devjournal_backlog_done(completed items)
-  --> devjournal_backlog_add(follow-up items)
-  --> devjournal_daily_append(session note link)
+  --> Run `devjournal session create "topic"`
+  --> Run `devjournal backlog done "id"` for completed items
+  --> Run `devjournal backlog add "text"` for follow-up items
+  --> Run `devjournal daily append` with session note link
 ```
 
 ### Periodic workflows
 
 ```text
 Weekly review
-  --> devjournal_dashboard()
-  --> devjournal_project_summary(project, days=7)  [for each active project]
-  --> devjournal_create_note(weekly review)
+  --> Run `devjournal dashboard`
+  --> Run `devjournal project summary` for each active project
+  --> Run `devjournal note create "title"` for the weekly review
 
 Backlog triage
-  --> devjournal_project_context(project)
-  --> devjournal_backlog_list(project)
+  --> Run `devjournal project overview`
+  --> Run `devjournal backlog list`
   --> [AI analyses and suggests ordering]
-  --> devjournal_backlog_reorder(ids=[...])
+  --> Run `devjournal backlog reorder` with new ordering
 ```
 
 ## Design Decisions
@@ -148,15 +142,15 @@ Backlog triage
    with any text tool.
 
 2. **AI-side intelligence** -- Complex logic (prioritisation, summarisation,
-   task selection) lives in the instruction files, not the MCP server.
-   The server provides mechanical operations; the AI provides judgement.
+   task selection) lives in the instruction files, not the CLI tool.
+   DevJournal provides mechanical operations; the AI provides judgement.
 
 3. **Composable skills** -- Each skill file is self-contained and can be
    installed independently. The standing instruction subsumes them by
    reference for a unified experience.
 
 4. **Single binary** -- DevJournal is a single Zig binary with no runtime
-   dependencies. No Node.js, no Obsidian, no external CLI required.
+   dependencies. No Node.js, no Obsidian, no other tooling required.
 
 5. **Convention over configuration** -- File naming patterns
    (`YYYY-MM-DD <topic>.md`), directory structure (`daily/`, `sessions/`,

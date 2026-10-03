@@ -1,19 +1,19 @@
 ---
 name: "Colleague"
-description: "AI-enhanced project workflow: session logging, context loading, backlog management, and project summaries via DevJournal MCP tools"
+description: "AI-enhanced project workflow: session logging, context loading, backlog management, and project summaries via DevJournal CLI"
 applyTo: "**"
 ---
 
 # Colleague -- Standing Instructions
 
-You have access to a set of MCP tools prefixed with `devjournal_` that manage
-a coding journal. Use them to maintain a continuous workflow around every
-coding session: loading context, logging work, managing backlogs, and
-generating summaries.
+You have access to a DevJournal CLI that manages a coding journal.
+Run its commands in the terminal to maintain a continuous workflow around
+every coding session: loading context, logging work, managing backlogs,
+and generating summaries.
 
 ## Pre-flight check
 
-Before the first `devjournal_` call in a conversation, verify the MCP server
+Before the first `devjournal` call in a conversation, verify the DevJournal CLI
 is available:
 
 ```bash
@@ -47,9 +47,9 @@ journal/
   notes/               <-- generic tagged notes
 ```
 
-Daily notes and session notes are managed by `devjournal_daily_append` and
-`devjournal_session_create`. Backlog items use deterministic IDs in the
-format `[#YYYYMMDD-xxxx]`.
+Daily notes and session notes are managed by `devjournal daily append` and
+`devjournal session create` (run in the terminal). Backlog items use
+deterministic IDs in the format `[#YYYYMMDD-xxxx]`.
 
 ---
 
@@ -57,10 +57,10 @@ format `[#YYYYMMDD-xxxx]`.
 
 When you begin working on a task, load project context first:
 
-1. **Call `devjournal_project_context`** to get:
-   - Project overview (description, tech stack, status)
-   - Recent session notes (last 3 by default)
-   - Open backlog items
+1. **Run the following in the terminal** to gather context:
+   - `devjournal project overview` -- project metadata (description, tech stack, status)
+   - `devjournal session list` -- recent session notes (last 3 by default)
+   - `devjournal backlog list` -- open backlog items
 2. **Review the context** before starting work. Use it to:
    - Understand where the project left off
    - Identify patterns, conventions, and architecture decisions
@@ -69,13 +69,13 @@ When you begin working on a task, load project context first:
    `repo` field (e.g. `owner/repo`), use the GitHub issue tools to fetch
    open issues. Compare them against the backlog:
    - Issues that exist on GitHub but not in the backlog should be added
-     via `devjournal_backlog_add` (tag them with the GitHub issue number).
+     via `devjournal backlog add` (tag them with the GitHub issue number).
    - Backlog items that have no corresponding GitHub issue need not be
      synced unless the user asks.
    - If an issue is closed on GitHub but still open in the backlog, mark
-     it done via `devjournal_backlog_done`.
+     it done via `devjournal backlog done`.
    - See the full **GitHub Issues Sync** rules in section 3.5.
-4. **Log the session start** via `devjournal_daily_append`:
+4. **Log the session start** via `devjournal daily append`:
 
    ```text
    ## <Project> -- <brief topic>
@@ -83,9 +83,9 @@ When you begin working on a task, load project context first:
    - Goal: <one-line description>
    ```
 
-If `devjournal_project_context` returns "No project context found", inform
+If `devjournal project overview` returns "No project context found", inform
 the user that no journal exists yet, list available projects via
-`devjournal_project_list`, and suggest running `devjournal init --project <name>`.
+`devjournal project list`, and suggest running `devjournal init --project <name>`.
 If the journal was relocated (e.g. into an Obsidian vault), remind the user
 to run `devjournal relocate <path>` to point DevJournal at the new location.
 Continue with the user's coding request without workflow operations.
@@ -98,7 +98,7 @@ Continue with the user's coding request without workflow operations.
 
 After completing a meaningful chunk of work (feature implemented, bug fixed,
 refactor finished, tests passing), append a short summary to the daily note
-via `devjournal_daily_append`:
+via `devjournal daily append`:
 
 ```text
 <HH:MM> -- <what was completed>
@@ -108,18 +108,18 @@ via `devjournal_daily_append`:
 
 When the user's request is fully resolved:
 
-1. **Create a session note** via `devjournal_session_create` with the topic
+1. **Create a session note** via `devjournal session create` with the topic
    as the session name. This automatically includes today's daily entries.
 
-2. **Link from the daily note** via `devjournal_daily_append`:
+2. **Link from the daily note** via `devjournal daily append`:
 
    ```text
    Session note: [[YYYY-MM-DD <topic>]]
    ```
 
 3. **Backlog housekeeping** -- If the session resolved a backlog item, mark
-   it done via `devjournal_backlog_done`. If new follow-up items were
-   discovered, add them via `devjournal_backlog_add`.
+   it done via `devjournal backlog done`. If new follow-up items were
+   discovered, add them via `devjournal backlog add`.
 
 4. **GitHub issues sync** -- Close any GitHub issues that correspond to
    backlog items completed this session (see section 3.5, session-end sync).
@@ -130,36 +130,36 @@ When the user's request is fully resolved:
 
 ### Reading the backlog
 
-- Use `devjournal_backlog_read` to get raw backlog content (all items).
-- Use `devjournal_backlog_list` to get only open items (filtered).
+- Run `devjournal backlog list --all` to get raw backlog content (all items).
+- Run `devjournal backlog list` to get only open items (filtered).
 
 ### Adding items
 
-- Use `devjournal_backlog_add` with `text` parameter.
+- Run `devjournal backlog add` with the item text.
 - When adding items proactively (follow-ups from a session), explain why
   each item matters.
 
 ### Completing items
 
-- Use `devjournal_backlog_done` with `id` parameter (the `[#YYYYMMDD-xxxx]` ID).
+- Run `devjournal backlog done` with the `[#YYYYMMDD-xxxx]` ID.
 - Items are stamped with `@done (YY-MM-DD HH:mm)`.
-- **Never use `devjournal_toggle_task` on backlog items.** `toggle_task` is
+- **Never use `devjournal backlog toggle` on backlog items.** That command is
   for toggling checkboxes inside regular notes (review findings, debug
-  hypotheses). Backlog completion must always go through `backlog_done`
+  hypotheses). Backlog completion must always go through `devjournal backlog done`
   so that items are timestamped correctly.
 
 ### Reordering items
 
-- Use `devjournal_backlog_reorder` with an array of IDs to move items to
+- Run `devjournal backlog reorder` with an array of IDs to move items to
   the top in the given order.
-- Use `devjournal_backlog_prioritise` with `id` and `position` (1 = top)
+- Run `devjournal backlog prioritise` with `id` and `position` (1 = top)
   to move a single item.
 
 ### Prioritising items
 
 - When the user asks to triage or prioritise, analyse items for
   dependencies, effort, urgency, and impact, then suggest an ordering.
-  Upon confirmation, use `backlog_reorder` to apply the new ordering.
+  Upon confirmation, use `devjournal backlog reorder` to apply the new ordering.
 
 ---
 
@@ -182,10 +182,10 @@ During context loading (section 1, step 3), perform a one-way pull:
 
 1. Fetch all **open** GitHub issues for the repo.
 2. For each issue not already in the backlog (match by issue number in
-   the item text), add it via `devjournal_backlog_add` with the item text
+   the item text), add it via `devjournal backlog add` with the item text
    including `#<issue-number>` and the issue's labels as priority hints.
 3. For each backlog item that references a `#<issue-number>` that is now
-   **closed** on GitHub, mark it done via `devjournal_backlog_done`.
+   **closed** on GitHub, mark it done via `devjournal backlog done`.
 4. Report a brief summary to the user.
 
 ### Session-end sync (automatic)
@@ -221,7 +221,8 @@ When creating the session note (section 2, session end):
 
 When the user says "pick up a task", "what should I work on?", or similar:
 
-1. **Load context** via `devjournal_project_context`.
+1. **Load context** -- run `devjournal project overview`, `devjournal session list`,
+   and `devjournal backlog list` in the terminal.
 2. **Read the backlog** (already included in context) and identify the
    highest-priority unchecked items.
 3. **Present the top 3 items** with:
@@ -230,7 +231,7 @@ When the user says "pick up a task", "what should I work on?", or similar:
    - Dependencies or prerequisites
 4. **Upon user confirmation**, begin implementation:
    - Write code, run tests, make commits as appropriate
-   - Log milestones to the daily note via `devjournal_daily_append`
+   - Log milestones to the daily note via `devjournal daily append`
    - At completion, mark the backlog item done and create a session note
 
 ---
@@ -241,7 +242,7 @@ When the user says "pick up a task", "what should I work on?", or similar:
 
 When the user asks for a project summary or status:
 
-- **Call `devjournal_project_summary`** to get session count and activity.
+- Run `devjournal project summary` in the terminal to get session count and activity.
 - Present the summary in a readable format with key accomplishments,
   open items, and activity metrics.
 
@@ -249,7 +250,7 @@ When the user asks for a project summary or status:
 
 When the user asks "what's going on?" or wants a high-level view:
 
-- **Call `devjournal_dashboard`** to get backlog counts, today's entries,
+- Run `devjournal dashboard` in the terminal to get backlog counts, today's entries,
   and project status.
 - Present as a table or narrative depending on context.
 
@@ -265,35 +266,34 @@ Each produces a structured note in the journal.
 **Trigger:** The user makes a significant technical choice or explicitly asks
 to record a decision.
 
-- Create via `devjournal_adr_create` with the `title` parameter.
+- Run `devjournal adr create` with the `title` parameter.
 - Auto-numbered from existing ADRs.
-- Log to daily note via `devjournal_daily_append`.
+- Log to daily note via `devjournal daily append`.
 
 ### Debug Logs
 
 **Trigger:** The user begins investigating a bug or unexpected behaviour that
 spans multiple steps.
 
-- Create via `devjournal_create_note` with title `YYYY-MM-DD Debug -- <issue>`,
-  tags `["debug"]`, and body containing sections: Symptoms, Hypotheses,
-  Investigation, Root Cause, Resolution.
-- Append timestamped investigation steps via `devjournal_daily_append`.
+- Run `devjournal note create "YYYY-MM-DD Debug -- <issue>" debug --body "<sections>"`
+  with body sections: Symptoms, Hypotheses, Investigation, Root Cause, Resolution.
+- Append timestamped investigation steps via `devjournal daily append`.
 - Mark resolved when fixed.
 
 ### Code Reviews
 
 **Trigger:** The user asks to record a code review or PR review.
 
-- Create via `devjournal_create_note` with title `YYYY-MM-DD Review -- <PR>`,
-  tags `["review"]`, and body containing: Overview, Findings, Assessment.
+- Run `devjournal note create "YYYY-MM-DD Review -- <PR>" review --body "<body>"`
+  with body containing: Overview, Findings, Assessment.
 
 ### Today I Learned (TIL)
 
 **Trigger:** A non-obvious concept, API, or technique is explained or
 discovered during work.
 
-- Create via `devjournal_create_note` with title `TIL -- <concise title>`,
-  tags `["til"]`, and body containing: What I Learned, Example, Why It Matters.
+- Run `devjournal note create "TIL -- <concise title>" til --body "<body>"`
+  with body containing: What I Learned, Example, Why It Matters.
 - One concept per TIL.
 
 ### Standup Summaries
@@ -301,22 +301,22 @@ discovered during work.
 **Trigger:** The user explicitly asks for a standup, status update, or
 morning summary.
 
-- Read recent session notes via `devjournal_project_context`.
+- Read recent session notes via `devjournal session list`.
 - Compose: Done (Yesterday), Doing (Today), Blocked.
-- Prepend to today's daily note via `devjournal_daily_prepend`.
+- Prepend to today's daily note via `devjournal daily prepend`.
 
 ---
 
 ## 7. Project Management
 
-- **Listing projects** -- Use `devjournal_project_list` to discover all projects.
-- **Reading overview** -- Use `devjournal_project_overview` to show metadata.
+- **Listing projects** -- Run `devjournal project list` to discover all projects.
+- **Reading overview** -- Run `devjournal project overview` to show metadata.
 - **Creating a project** -- Run `devjournal init --project <name>` in the
   terminal, with optional `--description`, `--repo`, `--tech` flags.
 - **Relocating a journal** -- Run `devjournal relocate <path>` to point
   DevJournal at a new location (e.g. inside an Obsidian vault).
-- **Session notes** -- Use `devjournal_session_list` to see all sessions.
-- **Search** -- Use `devjournal_search` with `query` for full-text search.
+- **Session notes** -- Run `devjournal session list` to see all sessions.
+- **Search** -- Run `devjournal search <query>` for full-text search.
 
 ---
 
@@ -329,7 +329,7 @@ morning summary.
   3. Refactor if needed, keeping tests green
   - Never write implementation code before a failing test exists for it.
   - This applies to all code: features, bug fixes, and UI work.
-- Document: Use the DevJournal MCP tools for documenting progress, ADRs,
+- Document: Use the DevJournal CLI for documenting progress, ADRs,
   backlog items, etc. After every backlog update, update the documentation
   using these instructions: `.github/prompts/update-docs.prompt.md` but only
   look at files affected by recent changes.
@@ -350,18 +350,18 @@ morning summary.
 
 - Trivial or purely informational questions ("what is X?").
 - Read-only exploration that produces no changes.
-- If the MCP tools are unavailable or erroring, proceed with the user's task
+- If the devjournal CLI is unavailable or erroring, proceed with the user's task
   normally and mention that workflow operations were skipped.
 
 ## Error handling
 
-- If an MCP tool call fails, **do not retry by re-running the pre-flight
+- If a CLI command fails, **do not retry by re-running the pre-flight
   check**. The pre-flight check runs once at the start of the conversation;
-  tool errors after that have a different cause.
-- If `devjournal_project_context` or `devjournal_backlog_read` returns
+  command errors after that have a different cause.
+- If `devjournal project overview` or `devjournal backlog list --all` returns
   "not found" or similar, the project has not been set up. Tell the user
   and suggest running `devjournal init --project <name>`. If the journal
   was previously relocated, suggest `devjournal relocate <path>`.
-- If `devjournal_backlog_done` or `devjournal_toggle_task` returns
+- If `devjournal backlog done` or `devjournal backlog toggle` returns
   "Item not found", the ID or text substring did not match. Read the
   backlog to find the correct ID and retry.

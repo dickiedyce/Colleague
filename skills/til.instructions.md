@@ -6,8 +6,7 @@ applyTo: "**"
 
 # Today I Learned (TIL)
 
-You have access to DevJournal MCP tools prefixed with `devjournal_`.
-Use them to capture new knowledge, techniques, or discoveries encountered
+Use the DevJournal CLI to capture new knowledge, techniques, or discoveries encountered
 during coding sessions as lightweight TIL notes.
 
 ## When to create a TIL
@@ -22,11 +21,11 @@ during coding sessions as lightweight TIL notes.
 
 ## TIL creation procedure
 
-1. **Check for duplicates** first via `devjournal_search` with `til` and
+1. **Check for duplicates** first by running `devjournal search til` in the terminal with
    a keyword from the topic. Update existing TILs rather than creating
    duplicates.
 
-2. **Create the note** via `devjournal_create_note`:
+2. **Create the note** by running `devjournal note create` in the terminal:
    - **Title:** `TIL -- <concise title>`
    - **Tags:** `["til"]`
 
@@ -37,7 +36,7 @@ during coding sessions as lightweight TIL notes.
    - **Source** -- Where this was encountered (docs, blog, debugging).
    - **Related** -- Links to related TILs or documentation.
 
-4. **Log to the daily note** via `devjournal_daily_append`:
+4. **Log to the daily note** by running `devjournal daily append` in the terminal:
 
    ```text
    - TIL: [[TIL -- <title>]]
@@ -56,7 +55,7 @@ Use consistent, lowercase topic names. Preferred topics include:
 - `networking`, `security`, `databases` (domains)
 - `devjournal`, `vscode`, `terminal`, `mcp` (tools)
 
-If a new topic is needed, check existing topics first via `devjournal_search`
+If a new topic is needed, check existing topics first by running `devjournal search` in the terminal
 to maintain consistency.
 
 ## Code examples
@@ -79,5 +78,5 @@ just enough to illustrate the point.
 - Basic syntax or widely-documented features.
 - Concepts already captured in an existing TIL (update it instead).
 - Project-specific configuration (use a session note instead).
-- If the MCP tools are unavailable, mention the TIL-worthy item to the user
+- If the DevJournal CLI is unavailable, mention the TIL-worthy item to the user
   and note that recording was skipped.

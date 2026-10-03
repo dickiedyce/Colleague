@@ -6,8 +6,7 @@ applyTo: "**"
 
 # Debug Log
 
-You have access to DevJournal MCP tools prefixed with `devjournal_`.
-Use them to capture structured records of debugging investigations.
+Use the DevJournal CLI to capture structured records of debugging investigations.
 
 ## When to create a debug log
 
@@ -17,7 +16,7 @@ Use them to capture structured records of debugging investigations.
 
 ## Debug log creation procedure
 
-1. **Create the note** via `devjournal_create_note`:
+1. **Create the note** by running `devjournal note create` in the terminal:
    - **Title:** `YYYY-MM-DD Debug -- <brief issue description>`
    - **Tags:** `["debug"]`
 
@@ -31,7 +30,7 @@ Use them to capture structured records of debugging investigations.
    - **Resolution** -- The fix applied, with commit/PR link.
    - **Prevention** -- How to prevent recurrence.
 
-3. **Log to the daily note** via `devjournal_daily_append`:
+3. **Log to the daily note** by running `devjournal daily append` in the terminal:
 
    ```text
    - Debug started: [[YYYY-MM-DD Debug -- <issue>]] (severity: <level>)
@@ -39,36 +38,35 @@ Use them to capture structured records of debugging investigations.
 
 ## Logging investigation steps
 
-As the investigation progresses, append timestamped entries via
-`devjournal_daily_append`:
+As the investigation progresses, append timestamped entries by running `devjournal daily append` in the terminal:
 
 ```text
 <HH:MM> -- <action taken>: <observation, result, or finding>
 ```
 
 When a hypothesis is confirmed or ruled out, note it explicitly. Toggle
-hypothesis checkboxes via `devjournal_toggle_task` when using task-format
-hypotheses. `toggle_task` is only for checkboxes within the debug note
-itself. To complete backlog items, always use `backlog_done` instead.
+hypothesis checkboxes by running `devjournal backlog toggle` in the terminal when using task-format
+hypotheses. `backlog toggle` is only for checkboxes within the debug note
+itself. To complete backlog items, always use `devjournal backlog done` instead.
 
 ## Resolving a debug log
 
 When the root cause is found and a fix is applied:
 
-1. **Fill in Root Cause and Resolution sections** via `devjournal_append_to_note`.
-2. **Log resolution to the daily note** via `devjournal_daily_append`:
+1. **Fill in Root Cause and Resolution sections** by running `devjournal note append` in the terminal.
+2. **Log resolution to the daily note** by running `devjournal daily append` in the terminal:
 
    ```text
    - Debug resolved: [[YYYY-MM-DD Debug -- <issue>]] -- <one-line fix summary>
    ```
 
-3. **Consider adding a backlog item** via `devjournal_backlog_add` if
+3. **Consider adding a backlog item** by running `devjournal backlog add` in the terminal if
    follow-up work is needed (e.g., adding tests, improving error handling).
 
 ## Linking related issues
 
 - Cross-reference related debug logs with `[[wiki links]]`.
-- Use `devjournal_search` with the component name or error message to find
+- Run `devjournal search` in the terminal with the component name or error message to find
   prior investigations.
 - Link to the session note if debugging occurs within a broader session.
 
@@ -83,5 +81,5 @@ When the root cause is found and a fix is applied:
 
 - Trivial fixes that require no investigation.
 - Build errors from missing dependencies (just fix them).
-- If the MCP tools are unavailable, proceed with debugging and mention that
+- If the DevJournal CLI is unavailable, proceed with debugging and mention that
   logging was skipped.

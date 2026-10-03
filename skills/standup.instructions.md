@@ -6,8 +6,7 @@ applyTo: "**"
 
 # Standup Summary
 
-You have access to DevJournal MCP tools prefixed with `devjournal_`.
-Use them to generate standup summaries from recent coding activity.
+Use the DevJournal CLI to generate standup summaries from recent coding activity.
 
 ## When to generate a standup
 
@@ -17,35 +16,38 @@ Use them to generate standup summaries from recent coding activity.
 
 ## Standup generation procedure
 
-1. **Get the dashboard** via `devjournal_dashboard` for a high-level view of
+1. **Get the dashboard** by running `devjournal dashboard` in the terminal for a high-level view of
    all projects and recent activity.
 
 2. **Gather yesterday's activity.** Read yesterday's daily note via
-   `devjournal_read_note` (search by date) to extract completed work,
+   `devjournal search` (search by date) or by reading the file directly to extract completed work,
    decisions, and blockers.
 
-3. **Gather open tasks.** Use `devjournal_backlog_list` for each active
+3. **Gather open tasks.** Run `devjournal backlog list` in the terminal for each active
    project to find incomplete items.
 
-4. **Check for blockers.** Use `devjournal_search` with query `blocked`
+4. **Check for blockers.** Run `devjournal search` in the terminal with query `blocked`
    or `blocker` in recent notes.
 
 5. **Compose the standup** in three sections:
 
    ### Done (Yesterday)
+
    - Bullet list of completed items from yesterday's daily note and any
      session notes linked from it.
 
    ### Doing (Today)
+
    - Bullet list of planned work, drawn from open tasks, backlog priorities,
      and the user's stated goals.
 
    ### Blocked
+
    - Any items noted as blocked.
    - "None" if there are no blockers.
 
-6. **Write the standup.** Prepend to today's daily note via
-   `devjournal_daily_prepend`:
+6. **Write the standup.** Prepend to today's daily note by running
+   `devjournal daily prepend` in the terminal:
 
    ```text
    ## Standup -- YYYY-MM-DD
@@ -62,8 +64,8 @@ Use them to generate standup summaries from recent coding activity.
 
 ## Weekly summary variant
 
-When asked for a weekly summary, use `devjournal_project_summary` with
-`days: 7` for each active project (identified via `devjournal_dashboard`).
+When asked for a weekly summary, run `devjournal project summary` in the terminal
+for each active project (identified via `devjournal dashboard`).
 Create a summary note that groups completed items by project, highlights
 recurring blockers, and notes velocity trends.
 
@@ -80,5 +82,5 @@ recurring blockers, and notes velocity trends.
 
 - Trivial tasks (email, chat, meetings unless they produced decisions).
 - Speculative plans not grounded in actual tasks.
-- If the MCP tools are unavailable or yesterday's data cannot be found,
+- If the DevJournal CLI is unavailable or yesterday's data cannot be found,
   generate the standup from conversation context and note the limitation.

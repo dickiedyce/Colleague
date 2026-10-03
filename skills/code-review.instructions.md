@@ -6,8 +6,7 @@ applyTo: "**"
 
 # Code Review
 
-You have access to DevJournal MCP tools prefixed with `devjournal_`.
-Use them to capture structured code review notes with categorised findings.
+Use the DevJournal CLI to capture structured code review notes with categorised findings.
 
 ## When to create a review note
 
@@ -17,7 +16,7 @@ Use them to capture structured code review notes with categorised findings.
 
 ## Review note creation procedure
 
-1. **Create the note** via `devjournal_create_note`:
+1. **Create the note** by running `devjournal note create` in the terminal:
    - **Title:** `YYYY-MM-DD Review -- <PR or topic>`
    - **Tags:** `["review"]`
 
@@ -34,7 +33,7 @@ Use them to capture structured code review notes with categorised findings.
    - **Overall Assessment** -- Approve / Request Changes / Comment.
    - **Follow-up Items** -- Outstanding tasks as checkboxes.
 
-3. **Log to the daily note** via `devjournal_daily_append`:
+3. **Log to the daily note** by running `devjournal daily append` in the terminal:
 
    ```text
    - Review started: [[YYYY-MM-DD Review -- <PR>]]
@@ -42,7 +41,7 @@ Use them to capture structured code review notes with categorised findings.
 
 ## Adding findings
 
-Append categorised findings via `devjournal_append_to_note`. Each finding
+Append categorised findings by running `devjournal note append` in the terminal. Each finding
 should be a task checkbox under the appropriate category heading:
 
 ```text
@@ -61,22 +60,22 @@ Include:
 
 ## Completing a review
 
-1. **Write the Overall Assessment** section via `devjournal_append_to_note`.
-2. **Log completion** via `devjournal_daily_append`:
+1. **Write the Overall Assessment** section by running `devjournal note append` in the terminal.
+2. **Log completion** by running `devjournal daily append` in the terminal:
 
    ```text
    - Review complete: [[YYYY-MM-DD Review -- <PR>]] -- <approve/changes requested>
    ```
 
-3. **Add follow-up items** to the project backlog via `devjournal_backlog_add`
-   for any findings that need to be addressed.
+3. **Add follow-up items** to the project backlog by running `devjournal backlog add`
+   in the terminal for any findings that need to be addressed.
 
 ## Tracking follow-ups
 
-- Use `devjournal_toggle_task` to mark findings as addressed within the
+- Run `devjournal backlog toggle` in the terminal to mark findings as addressed within the
   review note.
-  (Note: `toggle_task` is for checkboxes within the review note. For
-  backlog items, always use `backlog_done` instead.)
+  (Note: `backlog toggle` is for checkboxes within the review note. For
+  backlog items, always use `devjournal backlog done` instead.)
 
 ## Formatting rules
 
@@ -92,5 +91,5 @@ Include:
 
 - Reviews with no substantive findings.
 - Style-only nits unless they form a pattern worth documenting.
-- If the MCP tools are unavailable, proceed normally and mention that
+- If the DevJournal CLI is unavailable, proceed normally and mention that
   review logging was skipped.

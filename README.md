@@ -18,7 +18,7 @@ a journal directory.
 Colleague builds on one companion project:
 
 - **[DevJournal](https://github.com/dickiedyce/DevJournal)** --
-  A Zig binary that exposes MCP tools for managing a coding journal
+  A Zig binary that provides CLI commands for managing a coding journal
   with session notes, backlogs, ADRs, and daily logs.
 
 ## Quick Start
@@ -27,25 +27,9 @@ Colleague builds on one companion project:
 
 1. **Zig 0.13+** for building DevJournal from source.
 2. **DevJournal** built and installed (`zig build install-local` in that repo).
-3. **VS Code** with GitHub Copilot and MCP support.
+3. **VS Code** with GitHub Copilot.
 
-### 1. Configure the MCP server
-
-Add to your VS Code user MCP settings (`mcp.json`):
-
-```json
-{
-  "servers": {
-    "devjournal": {
-      "type": "stdio",
-      "command": "devjournal",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-
-### 2. Initialise a journal
+### 1. Initialise a journal
 
 In your code repository:
 
@@ -63,10 +47,10 @@ Optionally, relocate the journal into an Obsidian vault for visual browsing:
 devjournal relocate /path/to/obsidian-vault/MyProject/journal
 ```
 
-All `devjournal` commands (and MCP tools) now read/write to the vault path.
+All `devjournal` commands now read/write to the vault path.
 The journal stays plain markdown -- Obsidian is purely a viewer.
 
-### 3. Install the standing instruction
+### 2. Install the standing instruction
 
 Copy `instructions/colleague.instructions.md` to your VS Code user prompts
 directory:
@@ -78,7 +62,7 @@ cp instructions/colleague.instructions.md \
 
 This activates automatically for all workspaces (`applyTo: '**'`).
 
-### 4. Install workflow prompts (optional)
+### 3. Install workflow prompts (optional)
 
 Copy the prompt files you want to use:
 
@@ -92,7 +76,7 @@ These are invoked on-demand via Copilot Chat.
 ## How It Works
 
 ```text
-You (VS Code) --> Copilot Chat --> MCP Tools --> DevJournal --> Journal dir
+You (VS Code) --> Copilot Chat --> DevJournal CLI --> Journal dir
                       |
                       +--> Standing Instruction (colleague.instructions.md)
                       +--> Workflow Prompts (*.prompt.md)
@@ -111,24 +95,24 @@ You (VS Code) --> Copilot Chat --> MCP Tools --> DevJournal --> Journal dir
    types (ADRs, debug logs, code reviews, TILs, standups). They activate
    based on context triggers defined within each file.
 
-4. All instructions call **MCP tools** (prefixed `devjournal_`) that
-   manage the journal directory directly.
+4. All instructions call **DevJournal CLI commands** that manage the
+   journal directory directly.
 
 ## Capabilities
 
-| Capability              | How                                                              | Tool(s)                                                                                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Context loading         | Load project overview, recent sessions, and backlog in one call  | `devjournal_project_context`                                                                                                                                             |
-| Session logging         | Timestamped daily note entries and structured session notes      | `devjournal_daily_append`, `devjournal_session_create`                                                                                                                   |
-| Backlog management      | Add, complete, read, list, prioritise, and reorder backlog items | `devjournal_backlog_add`, `devjournal_backlog_done`, `devjournal_backlog_read`, `devjournal_backlog_list`, `devjournal_backlog_prioritise`, `devjournal_backlog_reorder` |
-| Task execution          | AI reads backlog, suggests tasks, implements them                | `devjournal_project_context`, `devjournal_backlog_done`                                                                                                                  |
-| Project summaries       | Aggregate session notes over a date range                        | `devjournal_project_summary`                                                                                                                                             |
-| Cross-project dashboard | Status, activity, and backlog counts for all projects            | `devjournal_dashboard`                                                                                                                                                   |
-| ADRs                    | Structured architecture decision records                         | `devjournal_adr_create`                                                                                                                                                  |
-| Debug logs              | Investigation capture with hypotheses and resolution             | `devjournal_create_note`, `devjournal_daily_append`                                                                                                                      |
-| Code reviews            | Categorised findings with tracked follow-ups                     | `devjournal_create_note`, `devjournal_toggle_task`                                                                                                                       |
-| TILs                    | Lightweight knowledge capture                                    | `devjournal_create_note`                                                                                                                                                 |
-| Standup summaries       | Automated done/doing/blocked from journal data                   | `devjournal_dashboard`, `devjournal_daily_read`                                                                                                                          |
+| Capability              | How                                                              | CLI commands                                                                                                                                                                                |
+| ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Context loading         | Load project overview, recent sessions, and backlog              | `devjournal project overview`, `devjournal backlog list`, `devjournal session list`                                                                                                          |
+| Session logging         | Timestamped daily note entries and structured session notes      | `devjournal daily append`, `devjournal session create`                                                                                                                                      |
+| Backlog management      | Add, complete, read, list, prioritise, and reorder backlog items | `devjournal backlog add`, `devjournal backlog done`, `devjournal backlog list --all`, `devjournal backlog list`, `devjournal backlog prioritise`, `devjournal backlog reorder`                 |
+| Task execution          | AI reads backlog, suggests tasks, implements them                | `devjournal project overview`, `devjournal backlog done`                                                                                                                                     |
+| Project summaries       | Aggregate session notes over a date range                        | `devjournal project summary`                                                                                                                                                                |
+| Cross-project dashboard | Status, activity, and backlog counts for all projects            | `devjournal dashboard`                                                                                                                                                                      |
+| ADRs                    | Structured architecture decision records                         | `devjournal adr create`                                                                                                                                                                     |
+| Debug logs              | Investigation capture with hypotheses and resolution             | `devjournal note create`, `devjournal daily append`                                                                                                                                         |
+| Code reviews            | Categorised findings with tracked follow-ups                     | `devjournal note create`, `devjournal backlog toggle`                                                                                                                                       |
+| TILs                    | Lightweight knowledge capture                                    | `devjournal note create`                                                                                                                                                                    |
+| Standup summaries       | Automated done/doing/blocked from journal data                   | `devjournal dashboard`, `devjournal daily read`                                                                                                                                             |
 
 ## Journal Layout
 
@@ -176,7 +160,6 @@ Colleague/
     setup.md
     workflows.md
     tool-reference.md
-  mcp.json.example
 ```
 
 ## Licence

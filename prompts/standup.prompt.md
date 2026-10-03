@@ -9,18 +9,18 @@ Generate a standup summary from recent coding activity across projects.
 
 ## Procedure
 
-1. **Get the dashboard** via `devjournal_dashboard` to see
-   all projects and their recent activity.
+1. **Get the dashboard** by running `devjournal dashboard` in the
+   terminal to see all projects and their recent activity.
 
 2. **Read yesterday's daily note.** Search for yesterday's date
-   (YYYY-MM-DD format) via `devjournal_search` and read the
-   matching daily note via `devjournal_read_note`.
+   (YYYY-MM-DD format) via `devjournal search` in the terminal, then
+   read the matching daily note file directly.
 
-3. **Gather open tasks** via `devjournal_backlog_list` for each
-   active project.
+3. **Gather open tasks** by running `devjournal backlog list` in the
+   terminal for each active project.
 
-4. **Check for blockers** via `devjournal_search` with query
-   `blocked` or `blocker`.
+4. **Check for blockers** by running `devjournal search` in the terminal
+   with query `blocked` or `blocker`.
 
 5. **Compose the standup:**
 
@@ -41,9 +41,9 @@ Generate a standup summary from recent coding activity across projects.
    ```
 
 6. **Write the standup.** Prepend to today's daily note via
-   `devjournal_daily_prepend`.
+   `devjournal daily prepend`.
 
-7. **Log to the daily note** via `devjournal_daily_append`:
+7. **Log to the daily note** via `devjournal daily append`:
 
    ```text
    - Standup generated
