@@ -16,11 +16,11 @@ Create a new note in the journal.
 devjournal note create "title" tag1 tag2 --body "text"
 ```
 
-| Parameter | Type     | Required | Description                                    |
-| --------- | -------- | -------- | ---------------------------------------------- |
-| title     | string   | yes      | Note title (used as filename)                  |
-| tags      | string[] | no       | Tags to apply (e.g. `debug`, `typescript`)     |
-| --body    | string   | no       | Initial markdown content                       |
+| Parameter | Type     | Required | Description                                |
+| --------- | -------- | -------- | ------------------------------------------ |
+| title     | string   | yes      | Note title (used as filename)              |
+| tags      | string[] | no       | Tags to apply (e.g. `debug`, `typescript`) |
+| --body    | string   | no       | Initial markdown content                   |
 
 ### note read
 

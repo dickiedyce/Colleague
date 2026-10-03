@@ -60,13 +60,13 @@ orchestrate multi-step workflows like project setup and weekly reviews.
 DevJournal is a single Zig binary that provides CLI commands for managing a
 coding journal. Commands are organised into these groups:
 
-| Group           | Commands | Purpose                                                            |
-| --------------- | ----- | -------------------------------------------------------------------- |
-| Core            | 5     | Note CRUD, search, daily notes                                      |
-| Project Mgmt    | 7     | Project list/overview, backlog add/read/list/done/reorder/prioritise |
-| Context/Summary | 3     | Context loading, summaries, dashboard                                |
-| Sessions        | 2     | Session creation and listing                                         |
-| ADRs            | 1     | Architecture Decision Record creation                                |
+| Group           | Commands | Purpose                                                              |
+| --------------- | -------- | -------------------------------------------------------------------- |
+| Core            | 5        | Note CRUD, search, daily notes                                       |
+| Project Mgmt    | 7        | Project list/overview, backlog add/read/list/done/reorder/prioritise |
+| Context/Summary | 3        | Context loading, summaries, dashboard                                |
+| Sessions        | 2        | Session creation and listing                                         |
+| ADRs            | 1        | Architecture Decision Record creation                                |
 
 ### Journal Directory
 

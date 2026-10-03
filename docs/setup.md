@@ -6,7 +6,7 @@
 | ----------- | ---------- | ----------------------------------- |
 | Zig         | 0.13+      | For building DevJournal from source |
 | VS Code     | Latest     | With GitHub Copilot extension       |
-| Copilot     | Agent mode | Required for agentic workflows        |
+| Copilot     | Agent mode | Required for agentic workflows      |
 
 ## Step 1: Build DevJournal
 

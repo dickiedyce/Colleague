@@ -19,7 +19,6 @@ Generate a comprehensive weekly review across all active projects.
 3. **Compose the weekly review** with these sections:
 
    ### Overview
-
    - Date range (Monday to today)
    - Total sessions across all projects
    - Projects worked on
@@ -33,13 +32,11 @@ Generate a comprehensive weekly review across all active projects.
    - Any blockers or concerns
 
    ### Highlights
-
    - Most significant achievements of the week
    - Decisions made (ADRs created)
    - Things learned (TILs created)
 
    ### Next Week
-
    - Top priorities per project (from open backlogs)
    - Items that need attention
 

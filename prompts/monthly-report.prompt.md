@@ -25,7 +25,6 @@ Generate a comprehensive monthly report with metrics across all projects.
 4. **Compose the monthly report:**
 
    ### Executive Summary
-
    - Date range
    - Projects active
    - Total sessions
@@ -40,19 +39,16 @@ Generate a comprehensive monthly report with metrics across all projects.
    - Current status and health
 
    ### Knowledge Captured
-
    - ADRs: list with title and status
    - TILs: list with topic
    - Debug logs: list with severity and resolution
 
    ### Trends
-
    - Most active projects
    - Recurring patterns or concerns
    - Stale projects needing attention
 
    ### Priorities for Next Month
-
    - Top items from each active project's backlog
 
 5. **Create the report note** by running in the terminal:

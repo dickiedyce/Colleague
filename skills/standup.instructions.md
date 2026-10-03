@@ -32,17 +32,14 @@ Use the DevJournal CLI to generate standup summaries from recent coding activity
 5. **Compose the standup** in three sections:
 
    ### Done (Yesterday)
-
    - Bullet list of completed items from yesterday's daily note and any
      session notes linked from it.
 
    ### Doing (Today)
-
    - Bullet list of planned work, drawn from open tasks, backlog priorities,
      and the user's stated goals.
 
    ### Blocked
-
    - Any items noted as blocked.
    - "None" if there are no blockers.
 
