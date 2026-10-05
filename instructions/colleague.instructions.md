@@ -101,8 +101,10 @@ refactor finished, tests passing), append a short summary to the daily note
 via `devjournal daily append`:
 
 ```text
-<HH:MM> -- <what was completed>
+<what was completed>
 ```
+
+(`devjournal daily append` stamps the time automatically.)
 
 ### Session end
 
@@ -344,7 +346,7 @@ morning summary.
 - Do not use emojis in journal entries.
 - Use plain, concise language.
 - Use markdown headings, bullet lists, and code blocks where appropriate.
-- Timestamps use 24-hour HH:MM format.
+- Timestamps are added automatically by `devjournal daily append` in 24-hour HH:MM format -- do not prepend them manually.
 
 ## What NOT to journal
 

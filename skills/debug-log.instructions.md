@@ -41,8 +41,10 @@ Use the DevJournal CLI to capture structured records of debugging investigations
 As the investigation progresses, append timestamped entries by running `devjournal daily append` in the terminal:
 
 ```text
-<HH:MM> -- <action taken>: <observation, result, or finding>
+<action taken>: <observation, result, or finding>
 ```
+
+(`devjournal daily append` stamps the time automatically.)
 
 When a hypothesis is confirmed or ruled out, note it explicitly. Toggle
 hypothesis checkboxes by running `devjournal backlog toggle` in the terminal when using task-format
@@ -73,7 +75,7 @@ When the root cause is found and a fix is applied:
 ## Formatting rules
 
 - No emojis.
-- Timestamps use 24-hour HH:MM format.
+- Timestamps are added automatically by `devjournal daily append` -- do not prepend them manually.
 - Error messages and stack traces go in fenced code blocks.
 - Keep entries factual and concise.
 

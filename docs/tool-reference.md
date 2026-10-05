@@ -69,6 +69,8 @@ devjournal daily read
 ### daily append
 
 Append content to today's daily note. Creates the daily note if it doesn't exist.
+Each entry is automatically timestamped in HH:MM format -- do not prepend
+a timestamp manually.
 
 ```bash
 devjournal daily append --content "text"

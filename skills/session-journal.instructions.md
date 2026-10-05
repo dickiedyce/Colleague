@@ -40,7 +40,7 @@ Use the DevJournal CLI to keep a continuous record of work done in every coding 
 1. Run `devjournal daily append` in the terminal with a bullet summarising the milestone:
 
    ```text
-   <HH:MM> -- <what was completed>
+   <what was completed>
    ```
 
 ## Session end procedure
@@ -75,7 +75,7 @@ Use the DevJournal CLI to keep a continuous record of work done in every coding 
 - Use plain, concise language.
 - Use markdown headings, bullet lists, and code blocks where appropriate.
 - Tag entries with the project name so they can be found later.
-- Timestamps use 24-hour HH:MM format.
+- Timestamps are added automatically by `devjournal daily append` -- do not prepend them manually.
 
 ## What NOT to journal
 
